@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Replies · Vanya &amp; Jasneal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<style>
+:root { --ink: #26402F; --soft: #5E7466; --muted: #8A8F7E; --gold: #A9843A; --line: #C8AC6C; --bg: #F6F3EA; --card: #FFFDF7; --bar: #2F5D46; --track: #E8E2D2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 "Jost", system-ui, sans-serif; }
+a { color: inherit; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 10px clamp(16px, 4vw, 48px); background: #FBFAF4ee; backdrop-filter: blur(10px); border-bottom: 1px solid #26402F14; }
+.top img { width: 42px; height: 44px; object-fit: contain; filter: brightness(.82) saturate(1.35) contrast(1.15); }
+.top h1 { font: 500 1.5rem/1 "Cormorant Garamond", serif; margin: 0; }
+.top .upd { margin-left: auto; font-size: .82rem; color: var(--soft); text-align: right; }
+.top button { font: 500 .8rem/1 "Jost", sans-serif; letter-spacing: .12em; text-transform: uppercase; background: var(--bar); color: #fff; border: 0; padding: 10px 14px; cursor: pointer; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 48px) 80px; }
+.lock { display: none; }
+body.locked > header, body.locked > main { display: none; }
+body.locked .lock { display: grid; place-items: center; min-height: 100svh; padding: 24px 16px; }
+.lock form { width: min(360px, 100%); text-align: center; background: #FFFDF7; border: 1px solid var(--line); padding: 36px 28px 30px; box-shadow: 0 10px 30px rgba(38,64,47,.08); }
+.lock img { width: 64px; height: auto; }
+.lock h1 { font: 500 2rem/1.1 "Cormorant Garamond", serif; color: var(--ink); margin: 12px 0 6px; }
+.lock p { margin: 0 0 18px; font-size: .95rem; }
+.lock input { font: inherit; width: 100%; padding: 11px 12px; border: 1px solid var(--line); background: #fff; margin-bottom: 12px; text-align: center; }
+.lock button { font: 500 .8rem/1 "Jost"; letter-spacing: .12em; text-transform: uppercase; border: 0; background: var(--ink); color: #fff; padding: 12px 18px; width: 100%; cursor: pointer; }
+.lock .err { color: #9A3B2E; font-size: .88rem; margin: 10px 0 0; min-height: 1.2em; }
+.banner[hidden] { display: none; }
+.banner { background: #FFF6DA; border: 1px solid #E5CF8F; padding: 12px 16px; margin-bottom: 24px; font-size: .92rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.banner form { display: flex; gap: 8px; margin-left: auto; }
+.banner input { font: inherit; padding: 6px 10px; border: 1px solid var(--line); background: #fff; width: 220px; max-width: 50vw; }
+.banner button { font: 500 .78rem/1 "Jost"; letter-spacing: .1em; text-transform: uppercase; border: 0; background: var(--ink); color: #fff; padding: 8px 12px; cursor: pointer; }
+h2 { font: 500 clamp(1.7rem, 3vw, 2.2rem)/1.1 "Cormorant Garamond", serif; margin: 0 0 6px; }
+.sub { color: var(--soft); margin: 0 0 18px; font-size: .95rem; }
+section { margin-top: 56px; }
+/* the four headline numbers */
+.tiles { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 14px; }
+.tile { background: var(--card); border: 1px solid #C8AC6C66; padding: 18px 20px; position: relative; }
+.tile b { display: block; font: 500 clamp(2.4rem, 5vw, 3.4rem)/1 "Cormorant Garamond", serif; }
+.tile.hero b { font-size: clamp(3.4rem, 8vw, 5.2rem); color: var(--bar); }
+.tile span { font: 500 .74rem/1.3 "Jost"; letter-spacing: .14em; text-transform: uppercase; color: #7C6A44; }
+.tile small { display: block; margin-top: 6px; color: var(--soft); font-size: .85rem; }
+.tile.hero img { position: absolute; right: 10px; bottom: 6px; height: 78%; opacity: .9; pointer-events: none; }
+/* bars: one hue (magnitude), each row named, event colour only as the dot by its name */
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+.bars { display: grid; gap: 14px; }
+.bar { display: grid; grid-template-columns: 170px 1fr 48px; gap: 12px; align-items: center; position: relative; }
+.bar .nm { font: 500 1.15rem/1.2 "Cormorant Garamond", serif; display: flex; align-items: center; gap: 8px; }
+.bar .nm i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.bar .tr { height: 14px; background: var(--track); border-radius: 0 4px 4px 0; }
+.bar .fl { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .6s ease; }
+.bar .v { font: 500 1.05rem/1 "Jost"; text-align: right; font-variant-numeric: tabular-nums; }
+.bar .tip { position: absolute; left: 182px; top: -34px; background: var(--ink); color: #fff; font-size: .8rem; padding: 5px 9px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+.bar:hover .tip, .bar:focus-within .tip { opacity: 1; }
+.bar:hover .fl { background: #23493A; }
+/* replies over time */
+.cols { display: flex; align-items: flex-end; gap: 3px; height: 150px; border-bottom: 1px solid #26402F33; position: relative; }
+.cols div { flex: 1; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+.cols div:hover { background: #23493A; }
+.cols div .tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: .78rem; padding: 4px 8px; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 2; }
+.cols div:hover .tip { opacity: 1; }
+.axis { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: 6px; }
+/* the guest list, by party */
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.tools input[type=search] { font: inherit; padding: 9px 12px; border: 1px solid var(--line); background: #fff; min-width: 240px; flex: 1; max-width: 360px; }
+.chip { font: 500 .78rem/1 "Jost"; letter-spacing: .06em; padding: 8px 12px; border: 1px solid #26402F33; background: #fff; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; }
+.chip[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.party { background: var(--card); border: 1px solid #C8AC6C55; padding: 14px 16px; }
+.party.no { background: #F3F0E8; }
+.party h3 { font: 600 1.2rem/1.2 "Cormorant Garamond", serif; margin: 0; display: flex; justify-content: space-between; gap: 8px; }
+.party h3 small { font: 500 .72rem/1.6 "Jost"; letter-spacing: .1em; color: #7C6A44; text-transform: uppercase; white-space: nowrap; }
+.party ul { list-style: none; margin: 8px 0; padding: 0; font-size: .95rem; }
+.party li::before { content: "· "; color: var(--gold); }
+.party .ev { display: flex; flex-wrap: wrap; gap: 5px; }
+.party .ev span { font-size: .72rem; padding: 3px 7px; border-radius: 99px; color: #fff; }
+.party .meta { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.party.old { opacity: .5; }
+.empty { color: var(--soft); font-style: italic; padding: 20px 0; }
+/* the scrapbook */
+.book { columns: 3 280px; column-gap: 22px; padding: 10px 4px; }
+.note { break-inside: avoid; margin: 0 0 26px; background: #FFFDF6; padding: 26px 22px 18px; position: relative; box-shadow: 0 1px 2px #5a4a2a22, 0 8px 18px -10px #5a4a2a55; transform: rotate(var(--r)); }
+.note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 92px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape); opacity: .75; }
+.note p { font: italic 500 1.2rem/1.45 "Cormorant Garamond", serif; margin: 0; white-space: pre-wrap; }
+.note .by { font: 400 1.6rem/1.1 "Pinyon Script", cursive; color: #6E4E1E; margin-top: 12px; text-align: right; }
+.note .when { font-size: .72rem; color: var(--muted); text-align: right; letter-spacing: .08em; text-transform: uppercase; }
+.note img { position: absolute; right: -12px; top: -18px; width: 54px; opacity: .95; transform: rotate(8deg); }
+.note:nth-child(5n+2) { background: #FBF4E6; } .note:nth-child(5n+4) { background: #F4F6EE; }
+table.raw { width: 100%; border-collapse: collapse; font-size: .88rem; background: var(--card); }
+table.raw th, table.raw td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #26402F14; vertical-align: top; }
+table.raw th { font: 500 .72rem/1.3 "Jost"; letter-spacing: .12em; text-transform: uppercase; color: #7C6A44; }
+details summary { cursor: pointer; color: var(--soft); font-size: .9rem; margin-top: 14px; }
+@media (max-width: 820px) {
+  .tiles { grid-template-columns: repeat(3, 1fr); gap: 10px; } .tile.hero { grid-column: 1 / -1; } .tile { padding: 14px 12px; } .tile span { font-size: .62rem; letter-spacing: .1em; }
+  .two { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: 120px 1fr 36px; } .bar .tip { left: 0; }
+  .top .upd span { display: none; }
+}
+</style>
+</head>
+<body class="locked">
+<div class="lock"><form id="lockf">
+  <img src="../art/m/logo.webp" alt="">
+  <h1>Your replies</h1>
+  <p>For Vanya &amp; Jasneal. Enter the password to see who&rsquo;s coming.</p>
+  <input type="password" name="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+  <button>Open</button>
+  <p class="err" id="lockerr" role="alert"></p>
+</form></div>
+<header class="top">
+  <img src="../art/m/logo.webp" alt="">
+  <h1>Replies</h1>
+  <div class="upd" id="upd"></div>
+  <button type="button" id="refresh">Refresh</button>
+</header>
+<main class="wrap">
+  <div class="banner" id="banner" hidden></div>
+  <div class="tiles" id="tiles"></div>
+  <section class="two">
+    <div><h2>Who’s coming to what</h2><p class="sub">Guests at each celebration</p><div class="bars" id="events"></div></div>
+    <div><h2>By invitation</h2><p class="sub">Guests coming, by the link they replied from</p><div class="bars" id="lists"></div></div>
+  </section>
+  <section>
+    <h2>Replies over time</h2><p class="sub" id="timesub">Guests replied, per day</p>
+    <div class="cols" id="cols"></div><div class="axis" id="axis"></div>
+  </section>
+  <section>
+    <h2>The guest list</h2><p class="sub">Everyone who replied together, as a party</p>
+    <div class="tools"><input type="search" id="q" placeholder="Find a guest…" aria-label="Find a guest"><span id="evf"></span><button type="button" class="chip" id="regf" aria-pressed="false">Regrets only</button></div>
+    <div class="parties" id="parties"></div>
+    <details><summary>Show every row as a table</summary><div id="table"></div></details>
+  </section>
+  <section>
+    <h2>Scrapbook</h2><p class="sub" id="booksub">Notes from your guests</p>
+    <div class="book" id="book"></div>
+  </section>
+</main>
+<script>
+var EVC = { 'Mehndi': '#2F5D45', 'Sangeet & Jaggo': '#14305E', 'Haldi': '#A87A0C', 'Wedding': '#8E1F3F', 'Reception': '#4A2545' };
+var EVS = Object.keys(EVC), LISTS = ['Everyone', 'Vanya', 'Jasneal', 'Wedding + reception'];
+var STICK = ['p-humming', 'p-peacock', 'p-pom', 'p-sprig', 'p-haldi'], TAPE = ['#E7C9A0', '#C9D9B8', '#E5B8C0', '#BFCFE0', '#EAD9A6'];
+var state = { q: '', ev: '', reg: false }, DATA = null;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+/* A simple lock on this page (the sheet itself is readable by anyone with its link). The page keeps only a
+   fingerprint of the password, and once it's right, remembers that for a year in a cookie so repeat visits open straight away. */
+var PASS = '320cf0928eeee7b13ca8f1e6e090c4c9c9de10698d9211d401dd5151d1e562a3', SHEET = 'https://docs.google.com/spreadsheets/d/1eSzDrbvkWTVviFrS-i9AryB6QeRsE2A___zvlimB7jY/gviz/tq?tqx=out:json&sheet=RSVPs';
+function keep(v) {
+  document.cookie = 'vjdash=' + (v ? v + ';max-age=31536000' : ';max-age=0') + ';path=/;SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : '');
+  try { v ? localStorage.setItem('vj-dash', v) : localStorage.removeItem('vj-dash'); } catch (e) {}
+}
+function remembered() { var c = /(?:^|; )vjdash=([0-9a-f]+)/.exec(document.cookie); if (c) return c[1]; try { return localStorage.getItem('vj-dash') || ''; } catch (e) { return ''; } }
+function fingerprint(pw) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode('vaneal:' + pw)).then(function (b) {
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  });
+}
+/* the sheet's rows, one per guest, from Google's table feed */
+function sheetRows(txt) {
+  var t = JSON.parse(txt.slice(txt.indexOf('(') + 1, txt.lastIndexOf(')'))).table;
+  return t.rows.map(function (r) {
+    var c = r.c.map(function (x) { return x ? x.v : ''; });
+    var p = /Date\(([\d,]+)\)/.exec(c[0]), n = p ? p[1].split(',').map(Number) : [];
+    var at = p ? new Date(n[0], n[1], n[2], n[3] || 0, n[4] || 0, n[5] || 0, +c[1] || 0) : new Date(c[0]); /* party # as milliseconds: same-day replies keep their order */
+    return { at: at.toISOString(), party: +c[1], of: String(c[2]), guest: String(c[3]), coming: String(c[4]), list: String(c[5]), note: String(c[6] || ''), status: String(c[7]) };
+  }).filter(function (r) { return r.guest && r.party; });
+}
+function fmtDay(d) { return d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }); }
+
+/* a made-up set of replies, so the page can be seen before any real ones exist */
+function sample() {
+  var F = ['Aarav', 'Simran', 'Harleen', 'Rohan', 'Meera', 'Kabir', 'Anika', 'Gurpreet', 'Ishaan', 'Navneet', 'Priya', 'Arjun', 'Jasleen', 'Dev', 'Tara', 'Manveer', 'Riya', 'Sahil', 'Kiran', 'Noor', 'Emily', 'James', 'Olivia', 'Raj'];
+  var L = ['Sharma', 'Gill', 'Sandhu', 'Mehta', 'Kapoor', 'Brar', 'Singh', 'Dhillon', 'Patel', 'Grewal', 'Chen', 'Walker'];
+  var N = ['Congratulations, you two! We cannot wait to dance at the sangeet.', 'Vanya, I still remember you planning this when we were twelve. So happy for you both.', 'Wishing you a lifetime of laughter. Save us a spot near the dhol!', 'Jasneal, you found a good one. Love you both.', 'We will be there with bells on (and dancing shoes).', 'Sending all our love from Vancouver.', 'Request: Tunak Tunak Tun at the reception, please.', 'So sorry we can’t make it. Celebrating you from afar!'];
+  var s = 7, r = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }, rows = [], t0 = Date.now() - 34 * 864e5;
+  for (var p = 1; p <= 38; p++) {
+    var ln = L[Math.floor(r() * L.length)], n = 1 + Math.floor(r() * r() * 5), no = r() < .1, at = new Date(t0 + Math.pow(r(), .7) * 33 * 864e5).toISOString();
+    var evs = no ? 'Sending regrets' : EVS.filter(function (e, i) { return i === 3 || r() < .75; }).join(', '), list = LISTS[Math.floor(r() * 4)], note = r() < .45 ? N[Math.floor(r() * N.length)] : '';
+    var who = F[Math.floor(r() * F.length)] + ' ' + ln;
+    for (var g = 0; g < (no ? 1 : n); g++) rows.push({ at: at, party: p, of: who, guest: g ? F[Math.floor(r() * F.length)] + ' ' + ln : who, coming: evs, list: list, note: g ? '' : note, status: 'current' });
+  }
+  return { rows: rows, sample: true };
+}
+
+function load() {
+  var b = document.getElementById('banner');
+  if (remembered() !== PASS) return lock('');
+  document.body.classList.remove('locked');
+  document.getElementById('upd').innerHTML = 'Loading…';
+  fetch(SHEET).then(function (r) { return r.text(); }).then(function (t) {
+    b.hidden = true; show({ rows: sheetRows(t) });
+  }).catch(function () { b.hidden = false; b.textContent = 'Couldn’t reach the sheet just now. Check your connection and press Refresh.'; document.getElementById('upd').textContent = ''; });
+}
+
+function show(d) {
+  DATA = d;
+  var cur = d.rows.filter(function (r) { return r.status !== 'replaced'; });
+  var coming = cur.filter(function (r) { return r.coming !== 'Sending regrets'; });
+  var parties = {}; cur.forEach(function (r) { (parties[r.party] = parties[r.party] || []).push(r); });
+  var P = Object.keys(parties).map(function (k) { return parties[k]; }).sort(function (a, b) { return a[0].at < b[0].at ? 1 : -1; });
+  var regrets = P.filter(function (p) { return p[0].coming === 'Sending regrets'; });
+  var notes = P.filter(function (p) { return p[0].note; });
+  var now = new Date();
+  document.getElementById('upd').innerHTML = '<span>' + (d.sample ? 'Sample · ' : 'Live from the sheet · ') + '</span>' + now.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
+
+  document.getElementById('tiles').innerHTML =
+    '<div class="tile hero"><span>Guests coming</span><b>' + coming.length + '</b><small>from ' + (P.length - regrets.length) + (P.length - regrets.length === 1 ? ' party' : ' parties') + '</small><img src="../art/m/p-peacock.webp" alt=""></div>' +
+    '<div class="tile"><span>Parties replied</span><b>' + P.length + '</b></div>' +
+    '<div class="tile"><span>Sending regrets</span><b>' + regrets.length + '</b><small>' + (regrets.length === 1 ? 'party' : 'parties') + '</small></div>' +
+    '<div class="tile"><span>Notes for you</span><b>' + notes.length + '</b><small><a href="#book">read them ↓</a></small></div>';
+
+  function bars(el, items) {
+    var max = Math.max.apply(null, items.map(function (i) { return i.v; }).concat(1));
+    document.getElementById(el).innerHTML = items.map(function (i) {
+      return '<div class="bar" tabindex="0"><span class="nm">' + (i.c ? '<i style="background:' + i.c + '"></i>' : '') + esc(i.k) + '</span><div class="tr"><div class="fl" style="width:' + (100 * i.v / max) + '%"></div></div><span class="v">' + i.v + '</span><span class="tip">' + esc(i.tip) + '</span></div>';
+    }).join('');
+  }
+  bars('events', EVS.map(function (e) { var n = coming.filter(function (r) { return r.coming.indexOf(e) >= 0; }); var pn = {}; n.forEach(function (r) { pn[r.party] = 1; }); return { k: e, c: EVC[e], v: n.length, tip: n.length + ' guests from ' + Object.keys(pn).length + ' parties' }; }));
+  bars('lists', LISTS.map(function (l) { var n = coming.filter(function (r) { return r.list === l; }).length; return { k: l, v: n, tip: n + ' guests (' + Math.round(100 * n / Math.max(1, coming.length)) + '% of everyone coming)' }; }));
+
+  /* guests replied per day, from the first reply to today (days keyed by calendar date, so a clock change can't shift them) */
+  function dk(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  var days = {}, first = null;
+  coming.forEach(function (r) { var d0 = new Date(r.at); days[dk(d0)] = (days[dk(d0)] || 0) + 1; if (!first || d0 < first) first = d0; });
+  var cols = document.getElementById('cols'), ax = document.getElementById('axis');
+  if (!first) { cols.innerHTML = ''; ax.innerHTML = ''; }
+  else {
+    var list = [], day = new Date(first.getFullYear(), first.getMonth(), first.getDate()), end = dk(new Date());
+    for (var guard = 0; guard < 800; guard++) { list.push([new Date(day), days[dk(day)] || 0]); if (dk(day) === end) break; day.setDate(day.getDate() + 1); }
+    var mx = Math.max.apply(null, list.map(function (x) { return x[1]; }).concat(1)), run = 0;
+    cols.innerHTML = list.map(function (x) { run += x[1]; return '<div style="height:' + (100 * x[1] / mx) + '%"><span class="tip">' + fmtDay(x[0]) + ': ' + x[1] + ' guests · ' + run + ' so far</span></div>'; }).join('');
+    ax.innerHTML = '<span>' + fmtDay(first) + '</span><span>Today</span>';
+    document.getElementById('timesub').textContent = 'Guests replied, per day · busiest day ' + mx;
+  }
+
+  /* filter chips: one per celebration */
+  document.getElementById('evf').innerHTML = EVS.map(function (e) { return '<button type="button" class="chip" data-ev="' + esc(e) + '" aria-pressed="' + (state.ev === e) + '"><i style="background:' + EVC[e] + '"></i>' + esc(e) + '</button>'; }).join(' ');
+  renderParties(P);
+
+  document.getElementById('booksub').textContent = notes.length ? notes.length + (notes.length === 1 ? ' note' : ' notes') + ' from your guests' : 'Notes from your guests will gather here.';
+  document.getElementById('book').innerHTML = notes.map(function (p, i) {
+    var r = p[0], names = p.map(function (x) { return x.guest.split(' ')[0]; });
+    var by = names.length > 1 ? names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1] : r.of;
+    return '<figure class="note" style="--r:' + ((i * 37 % 7) - 3) * .6 + 'deg;--tape:' + TAPE[i % TAPE.length] + '"><p>' + esc(r.note) + '</p><div class="by">' + esc(by) + '</div><div class="when">' + fmtDay(new Date(r.at)) + '</div>' + (i % 3 === 0 ? '<img src="../art/m/' + STICK[(i / 3) % STICK.length] + '.webp" alt="">' : '') + '</figure>';
+  }).join('') || '<p class="empty">No notes yet.</p>';
+
+  document.getElementById('table').innerHTML = '<table class="raw"><thead><tr><th>Party</th><th>Guest</th><th>Coming to</th><th>Invitation</th><th>Received</th><th>Status</th></tr></thead><tbody>' +
+    d.rows.map(function (r) { return '<tr><td>' + r.party + '</td><td>' + esc(r.guest) + '</td><td>' + esc(r.coming) + '</td><td>' + esc(r.list) + '</td><td>' + fmtDay(new Date(r.at)) + '</td><td>' + esc(r.status) + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+
+function renderParties(P) {
+  if (!P) { var cur = DATA.rows.filter(function (r) { return r.status !== 'replaced'; }), ps = {}; cur.forEach(function (r) { (ps[r.party] = ps[r.party] || []).push(r); }); P = Object.keys(ps).map(function (k) { return ps[k]; }).sort(function (a, b) { return a[0].at < b[0].at ? 1 : -1; }); }
+  var q = state.q.toLowerCase();
+  var shown = P.filter(function (p) {
+    if (state.reg && p[0].coming !== 'Sending regrets') return false;
+    if (state.ev && p[0].coming.indexOf(state.ev) < 0) return false;
+    return !q || p.some(function (r) { return r.guest.toLowerCase().indexOf(q) >= 0; });
+  });
+  document.getElementById('parties').innerHTML = shown.map(function (p) {
+    var r = p[0], no = r.coming === 'Sending regrets';
+    return '<article class="party' + (no ? ' no' : '') + '"><h3>' + esc(r.of) + '<small>' + (no ? 'Regrets' : 'Party of ' + p.length) + '</small></h3><ul>' + p.map(function (x) { return '<li>' + esc(x.guest) + '</li>'; }).join('') + '</ul>' +
+      (no ? '' : '<div class="ev">' + EVS.filter(function (e) { return r.coming.indexOf(e) >= 0; }).map(function (e) { return '<span style="background:' + EVC[e] + '">' + esc(e) + '</span>'; }).join('') + '</div>') +
+      '<div class="meta">' + esc(r.list) + ' · ' + fmtDay(new Date(r.at)) + (r.note ? ' · left a note' : '') + '</div></article>';
+  }).join('') || '<p class="empty">No one matches.</p>';
+}
+
+document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value; renderParties(); });
+document.getElementById('evf').addEventListener('click', function (e) { var b = e.target.closest('[data-ev]'); if (!b) return; state.ev = state.ev === b.dataset.ev ? '' : b.dataset.ev; [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', String(c.dataset.ev === state.ev)); }); renderParties(); });
+document.getElementById('regf').addEventListener('click', function () { state.reg = !state.reg; this.setAttribute('aria-pressed', String(state.reg)); renderParties(); });
+document.getElementById('refresh').addEventListener('click', load);
+function lock(msg) {
+  document.body.classList.add('locked');
+  document.getElementById('lockerr').textContent = msg;
+  var f = document.getElementById('lockf'); f.pw.value = ''; f.pw.focus();
+}
+document.getElementById('lockf').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = e.target.pw.value.trim(); if (!v) return;
+  fingerprint(v).then(function (h) {
+    if (h !== PASS) return lock('That password didn’t work. Try again.');
+    keep(h); load();
+  });
+});
+/* ?sample shows made-up replies, to preview the page without real data */
+if (/sample/.test(location.search)) {
+  document.body.classList.remove('locked');
+  var bn = document.getElementById('banner'); bn.hidden = false; bn.innerHTML = '<span><b>Sample data.</b> These replies are made up.</span>';
+  show(sample());
+} else load();
+</script>
+</body>
+</html>
