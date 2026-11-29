@@ -30,7 +30,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-go]');
   if (!a) return;
   e.preventDefault();
-  document.getElementById(a.dataset.go)?.scrollIntoView();
+  document.getElementById(a.dataset.go).scrollIntoView();
 });
 
 backdropSwitch();
