@@ -1,0 +1,30 @@
+# Vanya & Jasneal
+
+The wedding website, served as plain files by GitHub Pages at [vandj.fyi](https://vandj.fyi). There is no build step: what's in this repo is the site.
+
+## What's where
+
+| | |
+|---|---|
+| `index.html` | the page: the first screen, the celebrations, the reply card |
+| `js/content.js` | **the wording**: places, the five celebrations, what to wear, the reply deadline |
+| `js/garden.js` | places the peacock, peahen, jasmine, lanterns and petals on the first screen |
+| `js/events.js` | the celebration cards, and a card opened to its full story |
+| `js/rsvp.js` | the reply form: names for every guest, the celebrations, a note |
+| `js/paper-plane.js` | the reply folding into a paper plane and flying off |
+| `js/main.js` | starts it all; the round backdrop switch beside the monogram |
+| `css/` | one stylesheet per part, plus `art.css` listing the paintings |
+| `art/` | the paintings; `art/m/` has smaller copies for phones |
+| `v.html`, `j.html`, `w.html` | the guest-list links (Vanya's side, Jasneal's side, wedding and reception only); each opens the site showing just that list's celebrations |
+| `rsvps/` | the couple's replies page, behind a password |
+| `apps-script/Code.gs` | the Google Apps Script that writes each reply into the sheet |
+
+## Changing things
+
+- **Wording, times, places:** edit `js/content.js`. Each celebration lists which guest lists see it (`for`).
+- **Preview:** run `python3 -m http.server` in this folder and open <http://localhost:8000>. Replies sent from your own computer aren't posted to the sheet.
+- **Publish:** push to `main`. GitHub Pages updates the site within a minute or two.
+
+## Replies
+
+Each reply is posted to the Apps Script web app (its link is `RSVP_URL` in `js/content.js`), which adds one row per guest to the **RSVPs** tab of the Google Sheet and keeps live totals on the **Summary** tab. The replies page reads the same tab.

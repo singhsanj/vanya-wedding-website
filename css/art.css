@@ -1,0 +1,41 @@
+/* The paintings, as variables. Phones get the smaller copies in art/m/. */
+:root {
+  --a-bg-northhead: url("../art/bg-northhead.webp");
+  --a-bg-lake: url("../art/bg-lake.webp");
+  --a-bg-lake-m: url("../art/bg-lake-m.webp");
+  --a-bg-sunset: url("../art/bg-sunset.webp");
+  --a-fl3g: url("../art/fl3g.webp");
+  --a-lantern1: url("../art/lantern1.webp");
+  --a-logo: url("../art/logo.webp");
+  --a-p-arch-mango: url("../art/p-arch-mango.webp");
+  --a-p-haldi: url("../art/p-haldi.webp");
+  --a-p-humming: url("../art/p-humming.webp");
+  --a-p-peacock: url("../art/p-peacock.webp");
+  --a-peahen7: url("../art/peahen7.webp");
+  --a-pk-post: url("../art/pk-post.webp");
+  --a-rail-jali: url("../art/rail-jali.webp");
+  --a-recep-n: url("../art/recep-n.webp");
+  --a-vine-cg: url("../art/vine-cg.webp");
+  --a-vine-sg: url("../art/vine-sg.webp");
+}
+@media (max-width: 820px) {
+  :root {
+    --a-bg-northhead: url("../art/m/bg-northhead.webp");
+    --a-bg-lake: url("../art/m/bg-lake.webp");
+    --a-bg-lake-m: url("../art/m/bg-lake-m.webp");
+    --a-bg-sunset: url("../art/m/bg-sunset.webp");
+    --a-fl3g: url("../art/m/fl3g.webp");
+    --a-lantern1: url("../art/m/lantern1.webp");
+    --a-logo: url("../art/m/logo.webp");
+    --a-p-arch-mango: url("../art/m/p-arch-mango.webp");
+    --a-p-haldi: url("../art/m/p-haldi.webp");
+    --a-p-humming: url("../art/m/p-humming.webp");
+    --a-p-peacock: url("../art/m/p-peacock.webp");
+    --a-peahen7: url("../art/m/peahen7.webp");
+    --a-pk-post: url("../art/m/pk-post.webp");
+    --a-rail-jali: url("../art/m/rail-jali.webp");
+    --a-recep-n: url("../art/m/recep-n.webp");
+    --a-vine-cg: url("../art/m/vine-cg.webp");
+    --a-vine-sg: url("../art/m/vine-sg.webp");
+  }
+}
