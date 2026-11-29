@@ -1,7 +1,7 @@
 // The couple's replies page. Reads the RSVPs tab of the Google Sheet (shared by link) and draws
 // the totals, who is coming to what, the guest list by party and the notes. Behind a simple password.
 var EVC = { 'Mehndi': '#2F5D45', 'Sangeet & Jaggo': '#14305E', 'Haldi': '#A87A0C', 'Wedding': '#8E1F3F', 'Reception': '#4A2545' };
-var EVS = Object.keys(EVC), LISTS = ['Everyone', 'Vanya', 'Jasneal', 'Wedding + reception'];
+var EVS = Object.keys(EVC), LISTS = ['Vanya', 'Jasneal', 'Wedding + reception'];   // vandj.fyi/v, /j, and vandj.fyi itself
 var STICK = ['p-humming', 'p-peacock', 'p-pom', 'p-sprig', 'p-haldi'], TAPE = ['#E7C9A0', '#C9D9B8', '#E5B8C0', '#BFCFE0', '#EAD9A6'];
 var state = { q: '', ev: '', reg: false }, DATA = null;
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -38,7 +38,7 @@ function sample() {
   var s = 7, r = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }, rows = [], t0 = Date.now() - 34 * 864e5;
   for (var p = 1; p <= 38; p++) {
     var ln = L[Math.floor(r() * L.length)], n = 1 + Math.floor(r() * r() * 5), no = r() < .1, at = new Date(t0 + Math.pow(r(), .7) * 33 * 864e5).toISOString();
-    var evs = no ? 'Sending regrets' : EVS.filter(function (e, i) { return i === 3 || r() < .75; }).join(', '), list = LISTS[Math.floor(r() * 4)], note = r() < .45 ? N[Math.floor(r() * N.length)] : '';
+    var evs = no ? 'Sending regrets' : EVS.filter(function (e, i) { return i === 3 || r() < .75; }).join(', '), list = LISTS[Math.floor(r() * LISTS.length)], note = r() < .45 ? N[Math.floor(r() * N.length)] : '';
     var who = F[Math.floor(r() * F.length)] + ' ' + ln;
     for (var g = 0; g < (no ? 1 : n); g++) rows.push({ at: at, party: p, of: who, guest: g ? F[Math.floor(r() * F.length)] + ' ' + ln : who, coming: evs, list: list, note: g ? '' : note, status: 'current' });
   }
@@ -79,7 +79,7 @@ function show(d) {
     }).join('');
   }
   bars('events', EVS.map(function (e) { var n = coming.filter(function (r) { return r.coming.indexOf(e) >= 0; }); var pn = {}; n.forEach(function (r) { pn[r.party] = 1; }); return { k: e, c: EVC[e], v: n.length, tip: n.length + ' guests from ' + Object.keys(pn).length + (Object.keys(pn).length === 1 ? ' party' : ' parties') }; }));
-  bars('lists', LISTS.map(function (l) { var n = coming.filter(function (r) { return r.list === l; }).length; return { k: l, v: n, tip: n + ' guests (' + Math.round(100 * n / Math.max(1, coming.length)) + '% of everyone coming)' }; }));
+  bars('lists', LISTS.concat(coming.map(function (r) { return r.list; }).filter(function (l, i, a) { return l && LISTS.indexOf(l) < 0 && a.indexOf(l) === i; })).map(function (l) { var n = coming.filter(function (r) { return r.list === l; }).length; return { k: l, v: n, tip: n + ' guests (' + Math.round(100 * n / Math.max(1, coming.length)) + '% of everyone coming)' }; }));
 
   /* guests replied per day, from the first reply to today (days keyed by calendar date, so a clock change can't shift them) */
   function dk(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }

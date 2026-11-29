@@ -8,7 +8,7 @@
 // RSVPs tab: one row per guest. Everyone who replied together shares a Party #, and the rows of a
 // party are shaded together. If the same person replies again, their earlier rows are marked
 // "replaced" and only the newest reply counts. Summary tab: live totals from the "current" rows.
-// The replies page (rsvps/) reads the RSVPs tab directly, because the sheet is shared by link.
+// The replies page (invites/) reads the RSVPs tab directly, because the sheet is shared by link.
 
 const TAB = 'RSVPs', SUM = 'Summary';
 const HEAD = ['Received', 'Party #', 'Party of', 'Guest', 'Coming to', 'Guest list', 'Note to the couple', 'Status'];
