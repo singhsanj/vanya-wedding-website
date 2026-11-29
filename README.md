@@ -15,7 +15,7 @@ The wedding website, served as plain files by GitHub Pages at [vandj.fyi](https:
 | `js/main.js` | starts it all; the round backdrop switch beside the monogram |
 | `css/` | one stylesheet per part, plus `art.css` listing the paintings |
 | `art/` | the paintings; `art/m/` has smaller copies for phones |
-| `v.html`, `j.html`, `w.html` | the guest-list links (Vanya's side, Jasneal's side, wedding and reception only); each opens the site showing just that list's celebrations |
+| `v.html`, `j.html` | the links for Vanya's side (vandj.fyi/v) and Jasneal's side (vandj.fyi/j); each shows that side's celebrations. vandj.fyi on its own shows only the wedding and reception |
 | `rsvps/` | the couple's replies page, behind a password |
 | `apps-script/Code.gs` | the Google Apps Script that writes each reply into the sheet |
 

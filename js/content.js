@@ -72,9 +72,14 @@ const VANYA_SANGEET = {
   about: 'The evening opens with the Singhs’ Cocktail Hour, hosted by Vanya’s family (time to come). Then a night of music and dance from both families, and the Jaggo: the Punjabi tradition of parading with a decorated pot of lamps, singing to wake up the neighbourhood.',
 };
 
-// the guest list this page is for: index.html?list=v (v.html, j.html and w.html send guests here)
-const LIST = (/[?&]list=([vjw])\b/.exec(location.search) || [])[1] || '';
-const LIST_NAME = { v: 'Vanya', j: 'Jasneal', w: 'Wedding + reception' }[LIST] || 'Everyone';
+// the guest list this page is for. vandj.fyi on its own is the wedding and reception; vandj.fyi/v and /j
+// (v.html, j.html) open index.html?list=v or ?list=j, and the address bar is put back to /v or /j
+const LIST = (/[?&]list=([vj])\b/.exec(location.search) || [])[1] || 'w';
+const LIST_NAME = { v: 'Vanya', j: 'Jasneal', w: 'Wedding + reception' }[LIST];
+if (LIST !== 'w') {
+  const local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);   // the preview server has no /v, only v.html
+  history.replaceState(null, '', './' + LIST + (local ? '.html' : '') + location.hash);
+}
 const MY_EVENTS = EVENTS
-  .filter(e => !LIST || e.for.includes(LIST))
+  .filter(e => e.for.includes(LIST))
   .map(e => (LIST === 'v' && e.day === 7 ? { ...e, ...VANYA_SANGEET } : e));
