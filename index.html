@@ -15,11 +15,14 @@
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/events.css">
 <link rel="stylesheet" href="css/rsvp.css">
+<link rel="stylesheet" href="css/photos.css">
 <script src="js/content.js" defer></script>
 <script src="js/garden.js" defer></script>
 <script src="js/events.js" defer></script>
 <script src="js/rsvp.js" defer></script>
 <script src="js/paper-plane.js" defer></script>
+<script src="js/calendar.js" defer></script>
+<script src="js/photos.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -27,7 +30,7 @@
 <header class="nav">
   <a class="logo" href="#home" data-go="home" aria-label="Vanya &amp; Jasneal, home"></a>
   <nav aria-label="Main">
-    <a href="#events" data-go="events">Events</a><a class="cta" href="#rsvp" data-go="rsvp">RSVP</a>
+    <a href="#events" data-go="events">Events</a><a href="#photos" data-go="photos">Photos</a><a class="cta" href="#rsvp" data-go="rsvp">RSVP</a>
   </nav>
 </header>
 
@@ -37,6 +40,7 @@
     <section class="sc fg" aria-label="The wedding of Vanya and Jasneal">
       <div class="back"></div>
       <div class="mist"></div>
+      <div class="veil"></div>
       <div class="fg-rail" aria-hidden="true"></div>
       <div class="layer fg-birds" id="fgBirds"></div>
       <div class="fg-field" aria-hidden="true"></div>
@@ -77,12 +81,35 @@
           </div>
           <div class="rs3-party" id="rs3p"></div>
           <fieldset class="rs3-ev"><legend>Which celebrations?</legend><ul id="rsvpev"></ul></fieldset>
-          <label class="rs3-note"><span>A note for Vanya &amp; Jasneal <em>optional</em></span><textarea name="msg" rows="3" maxlength="1000" placeholder="A wish, a memory, a favourite song for the dance floor…"></textarea></label>
+          <label class="rs3-note"><span>A note for Vanya &amp; Jasneal <em>optional</em></span><textarea name="msg" rows="3" maxlength="1000" placeholder="Any message for the bride &amp; groom, funny stories, anything at all…"></textarea></label>
           <label class="rs3-hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <button class="btn solid rs3-go" type="submit">Send our reply</button>
           <p class="ok" id="rok" role="status" hidden></p>
         </form>
       </div></div>
+    </div>
+  </section>
+  <!-- photos: a link to the shared Google Drive folder (PHOTOS_URL in js/content.js) -->
+  <section class="sec" id="photos" aria-labelledby="phh">
+    <div class="ph-vine" aria-hidden="true"></div>
+    <div class="ph-in">
+      <p class="rs3-orn" aria-hidden="true"></p>
+      <h2 id="phh">Share your photos</h2>
+      <p class="ph-lede">Share photos with the bride and groom!</p>
+      <p class="ph-sub">Pictures and videos from any of the celebrations go straight to Vanya and Jasneal, so they can see the days through your eyes.</p>
+      <form class="ph-up" id="phf">
+        <label class="ph-who"><span>Your name</span><input type="text" name="who" autocomplete="name" placeholder="So they know who took them"></label>
+        <fieldset class="ph-ev"><legend>Which celebration?</legend><div id="phev"></div></fieldset>
+        <label class="ph-drop" id="phdrop">
+          <input type="file" id="phfile" multiple accept="image/*,video/*">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <b>Choose photos &amp; videos</b><span>or drop them here · as many as you like</span>
+        </label>
+        <input class="rs3-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <ul class="ph-list" id="phlist" aria-live="polite"></ul>
+        <p class="ph-done" id="phdone" role="status" hidden></p>
+      </form>
+      <a class="ph-see" id="phgo" href="#" target="_blank" rel="noopener">See everyone’s photos <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>

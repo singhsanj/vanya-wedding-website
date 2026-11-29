@@ -1,5 +1,6 @@
-// The celebrations: a card for each event, with its painting. Tapping a card opens it to the whole
-// section, with what it means, what to wear and where; the arrows step to the next and previous events.
+// The celebrations: a card for each event, with its painting. Tapping a card opens it: it grows to fill the
+// section, with what it means, what to wear and where, and the other celebrations wait on either side.
+// One scroll, swipe or arrow moves one celebration along; the minimise button goes back to the cards.
 
 const mapLink = place => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place + ', ' + PLACES[place].address);
 const when = e => (e.schedule && !e.noFrom ? 'from ' : '') + e.time;
@@ -28,7 +29,9 @@ function card(e, i) {
 
 function detail(i) {
   const e = MY_EVENTS[i], p = PLACES[e.at], prev = MY_EVENTS[i - 1], next = MY_EVENTS[i + 1];
-  return `<button class="o2-back" type="button" data-close>← All events</button><div class="o2-xa" role="img" aria-label="${e.cap}">${picture(e)}</div>` +
+  return `<button class="o2-min" type="button" data-close aria-label="Close, back to all the celebrations" title="Back to all the celebrations">` +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>' +
+    `<div class="o2-xa" role="img" aria-label="${e.cap}">${picture(e)}</div>` +
     '<div class="o2-xt">' +
     `<p class="dt">${dateLine(e)}</p><h2 tabindex="-1">${e.name}${e.hindi ? ` <span lang="hi">${e.hindi}</span>` : ''}</h2><p class="s">${e.short}</p>` +
     `<p class="m">${e.about}</p>${schedule(e)}` +
@@ -43,31 +46,105 @@ function detail(i) {
 
 function startEvents() {
   const sec = document.querySelector('.o2-all'), list = document.getElementById('evlist'), x = document.getElementById('o2x');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(.2, .7, .2, 1)';
   sec.classList.toggle('few', MY_EVENTS.length < 4);
   list.style.setProperty('--n', MY_EVENTS.length);
   list.innerHTML = MY_EVENTS.map(card).join('');
+  x.innerHTML = '<div class="o2-track">' + MY_EVENTS.map((e, i) =>
+    `<article class="o2-p" data-i="${i}" style="--w:${e.wash};--g:${e.ink}" aria-label="${e.name}">${detail(i)}</article>`).join('') + '</div>';
+  const track = x.firstChild, panels = [...track.children];
+  let at = -1;
 
-  function open(i, stay) {
-    const e = MY_EVENTS[i];
-    x.style.setProperty('--w', e.wash);
-    x.style.setProperty('--g', e.ink);
-    x.innerHTML = detail(i);
-    sec.classList.add('open'); x.hidden = false; sec.dataset.i = i;
-    if (!stay) sec.scrollIntoView({ behavior: 'instant', block: 'start' });
-    x.querySelector('h2').focus({ preventScroll: true });
+  // the open celebration in the middle, its neighbours peeking in at the sides
+  function place(animate) {
+    const W = x.clientWidth, phone = W < 700;
+    const peek = phone ? 16 : Math.min(140, Math.max(56, W * .08)), gap = phone ? 8 : 26;
+    const pw = Math.min(1180, W - 2 * peek - 2 * gap);
+    x.style.setProperty('--pw', pw + 'px'); track.style.gap = gap + 'px';
+    track.style.transition = animate && !calm.matches ? '' : 'none';
+    track.style.transform = `translateX(${(W - pw) / 2 - at * (pw + gap)}px)`;
+  }
+  function go(i, animate = true) {
+    if (i < 0 || i >= panels.length) return;
+    at = i; sec.dataset.i = i;
+    panels.forEach((p, j) => {
+      p.classList.toggle('on', j === i);
+      p.toggleAttribute('aria-hidden', j !== i);
+      [...p.children].forEach(c => { c.inert = j !== i; });   // only the open one can be read and tabbed through
+    });
+    place(animate);
+    panels[i].querySelector('h2').focus({ preventScroll: true });
+  }
+
+  function open(i) {
+    const card = list.children[i], s0 = sec.getBoundingClientRect(), c = card.getBoundingClientRect();
+    sec.classList.add('open'); x.hidden = false;
+    go(i, false);
+    sec.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (calm.matches) return;
+    // the tapped card grows into the open one; the neighbours slide in from the sides
+    const s1 = sec.getBoundingClientRect(), p = panels[i].getBoundingClientRect();
+    const k = c.width / p.width;
+    const dx = (c.left - s0.left + c.width / 2) - (p.left - s1.left + p.width / 2);
+    const dy = (c.top - s0.top + c.height / 2) - (p.top - s1.top + p.height / 2);
+    panels[i].animate([{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: EASE });
+    panels.forEach((q, j) => { if (j !== i) q.animate([{ opacity: 0, translate: `${Math.sign(j - i) * 90}px 0`, offset: 0 }], { duration: 700, delay: 120, easing: EASE, fill: 'backwards' }); });
   }
   function close() {
-    const i = sec.dataset.i;
-    sec.classList.remove('open'); x.hidden = true; delete sec.dataset.i;
-    sec.querySelector(`.o2-c[data-i="${i}"] .o2-more`)?.focus({ preventScroll: true });
-    sec.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const i = at;
+    const done = () => {
+      sec.classList.remove('open'); x.hidden = true; delete sec.dataset.i; at = -1;
+      sec.scrollIntoView({ behavior: 'instant', block: 'start' });
+      list.children[i]?.querySelector('.o2-more')?.focus({ preventScroll: true });
+      if (!calm.matches) [...list.children].forEach((c, j) =>
+        c.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 40 * j, easing: EASE, fill: 'backwards' }));
+    };
+    if (calm.matches) return done();
+    x.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 200, easing: 'ease-in' }).onfinish = done;
   }
+
   sec.addEventListener('click', ev => {
     if (ev.target.closest('[data-close]')) return close();
     const b = ev.target.closest('[data-open]');
-    if (b) return open(+b.dataset.open, sec.classList.contains('open'));
+    if (b) return at < 0 ? open(+b.dataset.open) : go(+b.dataset.open);
+    const side = ev.target.closest('.o2-p:not(.on)');   // a neighbour peeking in: bring it to the middle
+    if (side) return go(+side.dataset.i);
     const c = ev.target.closest('.o2-c');
     if (c && !ev.target.closest('a')) open(+c.dataset.i);
   });
-  sec.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sec.classList.contains('open')) close(); });
+  sec.addEventListener('keydown', ev => {
+    if (at < 0) return;
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'ArrowRight') go(at + 1);
+    else if (ev.key === 'ArrowLeft') go(at - 1);
+  });
+  addEventListener('resize', () => { if (at >= 0) place(false); });
+
+  // one scroll gesture moves one celebration: after the first nudge, the rest of the gesture (a trackpad keeps
+  // sending scrolls for a second or so) is ignored until it has been quiet for a moment
+  let held = false, heldUntil = 0, quiet;
+  const release = () => { const wait = heldUntil - Date.now(); if (wait > 0) quiet = setTimeout(release, wait); else held = false; };
+  x.addEventListener('wheel', ev => {
+    if (at < 0) return;
+    const across = Math.abs(ev.deltaX) > Math.abs(ev.deltaY), d = across ? ev.deltaX : ev.deltaY;
+    if (!across) {
+      // scrolling up or down: still lets the page scroll to show the rest of a tall card, and past the first or last one
+      const r = panels[at].getBoundingClientRect();
+      if ((d > 0 && r.bottom > innerHeight + 4) || (d < 0 && r.top < 52)) return;
+      if (!held && ((d > 0 && at === panels.length - 1) || (d < 0 && at === 0))) return;
+    }
+    ev.preventDefault();
+    if (!held && Math.abs(d) > 3) { go(at + Math.sign(d)); held = true; heldUntil = Date.now() + 650; }
+    clearTimeout(quiet); quiet = setTimeout(release, 220);
+  }, { passive: false });
+
+  // phones: a sideways swipe moves one celebration; up and down still scrolls
+  let t0 = null;
+  x.addEventListener('touchstart', ev => { const t = ev.touches[0]; t0 = [t.clientX, t.clientY]; }, { passive: true });
+  x.addEventListener('touchend', ev => {
+    if (!t0 || at < 0) return;
+    const t = ev.changedTouches[0], dx = t.clientX - t0[0], dy = t.clientY - t0[1]; t0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(at - Math.sign(dx));
+  }, { passive: true });
 }

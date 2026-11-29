@@ -75,11 +75,11 @@ function flyReply(card, who) {
     .then(() => { sky.classList.add('fade'); setTimeout(() => sky.remove(), 900); });
 }
 
-// the card comes back as a thank-you note, with a way to change the reply
-function landed(card, msg) {
+// the card comes back as a thank-you note: { title, text, extra } (extra: the add-to-calendar buttons), with a way to change the reply
+function landed(card, note) {
   const d = document.createElement('div');
   d.className = 'rs3-done'; d.setAttribute('role', 'status');
-  d.innerHTML = `<p class="rs3-orn" aria-hidden="true"></p><h2>Your reply is on its way</h2><p>${msg}</p><button type="button" class="rs3-again">Change your reply</button>`;
+  d.innerHTML = `<p class="rs3-orn" aria-hidden="true"></p><h2>${note.title}</h2><p>${note.text}</p>${note.extra || ''}<button type="button" class="rs3-again">Change your reply</button>`;
   card.classList.remove('rs3-fold'); card.classList.add('rs3-landed'); card.appendChild(d);
   requestAnimationFrame(() => d.classList.add('on'));
   const rr = card.getBoundingClientRect();

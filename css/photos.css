@@ -1,0 +1,61 @@
+/* Share your photos: jasmine along the top, a short invitation, then the uploader. */
+#photos { background: var(--bg2); padding: 0 16px clamp(56px, 9vh, 96px); text-align: center; }
+.ph-vine { height: clamp(70px, 9vw, 130px); margin: 0 -16px clamp(10px, 2vh, 24px); background: var(--a-vine-sg) 50% 0 / auto 100% repeat-x; }
+.ph-in { max-width: 600px; margin: 0 auto; display: grid; justify-items: center; gap: 14px; }
+.ph-in .rs3-orn { margin-bottom: 2px; }
+#photos h2 { font: 500 clamp(2.4rem, 4.4vw, 3.6rem)/1 "Cormorant Garamond", serif; color: var(--ink); }
+.ph-lede { font: italic 500 clamp(1.3rem, 2.2vw, 1.6rem)/1.3 "Cormorant Garamond", serif; color: #8E6A2A; }
+.ph-sub { font: 400 1rem/1.6 "Jost", sans-serif; color: var(--soft); max-width: 46ch; }
+
+.ph-up { width: 100%; display: grid; gap: 16px; margin-top: 10px; text-align: left; }
+.ph-who { display: grid; gap: 4px; }
+.ph-who span { font: 500 .74rem/1.2 "Jost", sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #7C6A44; }
+.ph-who input { font: 500 1.3rem/1.3 "Cormorant Garamond", serif; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #BFA978; border-radius: 0; padding: 6px 0 8px; }
+.ph-who input::placeholder { color: #A99B7E; font-style: italic; font-size: 1.1rem; }
+.ph-who input:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+
+/* which celebration: a row of pill choices in each event's colour */
+.ph-ev { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ph-ev legend { font: 500 .74rem/1.2 "Jost", sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #7C6A44; padding: 0; margin-bottom: 8px; }
+.ph-ev div { display: flex; flex-wrap: wrap; gap: 7px; }
+.ph-ev label { position: relative; cursor: pointer; }
+.ph-ev input { position: absolute; opacity: 0; }
+.ph-ev span { display: inline-block; font: 500 .84rem/1 "Jost", sans-serif; color: var(--g); padding: 9px 14px; border: 1px solid color-mix(in srgb, var(--g) 45%, transparent); border-radius: 99px; background: #FFFDF7; transition: background .15s, color .15s; }
+.ph-ev input:checked + span { background: var(--g); color: #fff; border-color: var(--g); }
+.ph-ev input:focus-visible + span { outline: 2px solid #B8913F; outline-offset: 2px; }
+.ph-up.shut .ph-ev { opacity: .5; }
+.ph-up.shut .ph-ev label { cursor: default; }
+
+/* the drop area: a dashed gold frame; the whole thing is the file picker */
+.ph-drop { position: relative; display: grid; justify-items: center; gap: 6px; padding: 30px 20px; border: 1.5px dashed #C8AC6C; border-radius: 6px; background: #FFFDF7; cursor: pointer; text-align: center; transition: background .2s, border-color .2s; }
+.ph-drop:hover, .ph-drop.over { background: #FBF4E4; border-color: #A9843A; }
+.ph-drop:focus-within { outline: 2px solid #B8913F; outline-offset: 3px; }
+.ph-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ph-drop svg { width: 30px; height: 30px; fill: none; stroke: #A9843A; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ph-drop b { font: 600 .82rem/1 "Jost", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); }
+.ph-drop span { font: 400 .9rem/1.3 "Jost", sans-serif; color: var(--soft); }
+
+/* each file: name, size, a thin progress line and how it's going */
+.ph-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ph-list:empty { display: none; }
+.ph-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; padding: 9px 2px; border-bottom: 1px dotted #D3C39E; font: 400 .9rem/1.3 "Jost", sans-serif; }
+.ph-list .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.ph-list .sz { color: var(--muted, #8A8F7E); font-size: .8rem; }
+.ph-list .st { font-size: .8rem; color: var(--soft); min-width: 7ch; text-align: right; }
+.ph-list .bar { grid-column: 1 / -1; grid-row: 2; height: 2px; background: #E8E0CC; border-radius: 2px; overflow: hidden; }
+.ph-list .bar i { display: block; height: 100%; width: 0; background: #2C5A3C; transition: width .2s; }
+.ph-list li.ok .st { color: #2C5A3C; font-weight: 500; }
+.ph-list li.ok .st::before { content: "✓ "; }
+.ph-list li.bad .st { color: #8E1F3F; }
+.ph-list li.bad .bar { display: none; }
+.ph-list li button { grid-column: 1 / -1; justify-self: start; font: 500 .8rem/1 "Jost", sans-serif; color: var(--ink); background: none; border: 0; border-bottom: 1px solid #C8AC6C; padding: 4px 0; cursor: pointer; }
+.ph-done { font: italic 500 1.2rem/1.4 "Cormorant Garamond", serif; color: #2C5A3C; text-align: center; }
+.ph-see { font: 500 .88rem/1 "Jost", sans-serif; color: var(--ink); text-decoration: underline; text-decoration-color: #C8AC6C; text-underline-offset: 4px; margin-top: 4px; }
+.ph-see[hidden] { display: none; }
+
+/* before the celebrations: greyed out */
+.ph-up.shut .ph-drop { background: #F2EFE6; border-color: #CFC6B0; cursor: default; }
+.ph-up.shut .ph-drop input { cursor: default; }
+.ph-up.shut .ph-drop svg { stroke: #B5AE9C; }
+.ph-up.shut .ph-drop b { color: #8A8F7E; }
+.ph-up.shut .ph-who { opacity: .5; }

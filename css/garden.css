@@ -28,6 +28,11 @@ body[data-bg="sunset"] { --bgart: var(--a-bg-sunset); --bgpos: 50% 45%; }
 }
 /* a soft green ground at the foot of the painting */
 .mist { position: absolute; inset: 66% 0 0; background: linear-gradient(#DCE7CF00, #CFE0C055 50%, #B9D1A6a6); }
+/* a soft pale haze behind the names, so they read over any of the backdrops */
+.veil { position: absolute; inset: 0; background: radial-gradient(ellipse 36% 31% at 50% 41%, #F7F8F2f2 30%, #F7F8F200); }
+@media (max-width: 820px) {
+  .veil { background: radial-gradient(ellipse 72% 20% at 50% 44%, #F7F8F2f2 40%, #F7F8F200); }
+}
 
 /* ---------- the railing, the birds and the flower field ---------- */
 /* the railing's top line is --railtop (set by js/garden.js, where the peacock's feet are); the picture rises 12% above it */

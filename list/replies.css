@@ -40,6 +40,8 @@ section { margin-top: 56px; }
 .bars { display: grid; gap: 14px; }
 .bar { display: grid; grid-template-columns: 170px 1fr 48px; gap: 12px; align-items: center; position: relative; }
 .bar .nm { font: 500 1.15rem/1.2 "Cormorant Garamond", serif; display: flex; align-items: center; gap: 8px; }
+.bar .nm { flex-wrap: wrap; }
+.bar .nm small { flex-basis: 100%; font: 400 .78rem/1.3 "Jost", sans-serif; color: #6E7468; }
 .bar .nm i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .bar .tr { height: 14px; background: var(--track); border-radius: 0 4px 4px 0; }
 .bar .fl { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .6s ease; }
@@ -60,17 +62,36 @@ section { margin-top: 56px; }
 .chip { font: 500 .78rem/1 "Jost"; letter-spacing: .06em; padding: 8px 12px; border: 1px solid #26402F33; background: #fff; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
 .chip i { width: 8px; height: 8px; border-radius: 50%; }
 .chip[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
-.parties { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.party { background: var(--card); border: 1px solid #C8AC6C55; padding: 14px 16px; }
-.party.no { background: #F3F0E8; }
-.party h3 { font: 600 1.2rem/1.2 "Cormorant Garamond", serif; margin: 0; display: flex; justify-content: space-between; gap: 8px; }
-.party h3 small { font: 500 .72rem/1.6 "Jost"; letter-spacing: .1em; color: #7C6A44; text-transform: uppercase; white-space: nowrap; }
-.party ul { list-style: none; margin: 8px 0; padding: 0; font-size: .95rem; }
-.party li::before { content: "· "; color: var(--gold); }
-.party .ev { display: flex; flex-wrap: wrap; gap: 5px; }
-.party .ev span { font-size: .72rem; padding: 3px 7px; border-radius: 99px; color: #fff; }
-.party .meta { font-size: .78rem; color: var(--muted); margin-top: 8px; }
-.party.old { opacity: .5; }
+/* the list: a party's guests share one block; its celebrations, invitation and date are given once */
+.glist { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid #C8AC6C55; }
+.glist th { font: 500 .7rem/1.3 "Jost"; letter-spacing: .14em; text-transform: uppercase; color: #7C6A44; text-align: left; padding: 12px 14px; border-bottom: 1px solid #C8AC6C88; background: #FBF7EC; }
+.glist td { padding: 7px 14px; vertical-align: top; }
+.glist tbody { border-top: 1px solid #26402F14; }
+.glist tbody tr:first-child td { padding-top: 14px; }
+.glist tbody tr:last-child td { padding-bottom: 14px; }
+.glist tbody:hover { background: #FBF7EC; }
+.glist .who b { display: block; font: 600 1.12rem/1.25 "Cormorant Garamond", serif; color: var(--ink); }
+.glist .pn { display: block; font: 500 .68rem/1.4 "Jost"; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.glist .mob { display: none; }
+.glist .evs { padding-top: 30px !important; }
+.glist .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.glist .tag { font: 500 .74rem/1 "Jost"; padding: 5px 9px 5px 8px; border-radius: 99px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); display: inline-flex; align-items: center; gap: 6px; }
+.glist .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.glist .nope { font: italic 500 1rem/1.2 "Cormorant Garamond", serif; color: var(--muted); }
+.glist td.wide { font-size: .88rem; color: var(--soft); padding-top: 30px !important; white-space: nowrap; }
+.glist .x { width: 1%; padding: 4px 6px !important; vertical-align: middle; }
+.glist tbody tr:first-child .x { padding-top: 22px !important; }
+.glist tbody.no .who b { color: var(--soft); }
+.glist tbody.old { opacity: .5; }
+.glist .del { opacity: .35; transition: opacity .15s; }
+.glist tr:hover .del, .glist .del:focus-visible { opacity: 1; }
+@media (max-width: 700px) {
+  .glist .wide { display: none; }
+  .glist .mob { display: block; font: 400 .78rem/1.3 "Jost"; color: var(--muted); margin-top: 2px; }
+  .glist td, .glist th { padding-left: 10px; padding-right: 8px; }
+  .glist .evs { padding-top: 28px !important; }
+  .glist .tag { font-size: .68rem; }
+}
 .empty { color: var(--soft); font-style: italic; padding: 20px 0; }
 /* the scrapbook */
 .book { columns: 3 280px; column-gap: 22px; padding: 10px 4px; }
@@ -81,13 +102,16 @@ section { margin-top: 56px; }
 .note .when { font-size: .72rem; color: var(--muted); text-align: right; letter-spacing: .08em; text-transform: uppercase; }
 .note img { position: absolute; right: -12px; top: -18px; width: 54px; opacity: .95; transform: rotate(8deg); }
 .note:nth-child(5n+2) { background: #FBF4E6; } .note:nth-child(5n+4) { background: #F4F6EE; }
-table.raw { width: 100%; border-collapse: collapse; font-size: .88rem; background: var(--card); }
-table.raw th, table.raw td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #26402F14; vertical-align: top; }
-table.raw th { font: 500 .72rem/1.3 "Jost"; letter-spacing: .12em; text-transform: uppercase; color: #7C6A44; }
-details summary { cursor: pointer; color: var(--soft); font-size: .9rem; margin-top: 14px; }
 @media (max-width: 820px) {
   .tiles { grid-template-columns: repeat(3, 1fr); gap: 10px; } .tile.hero { grid-column: 1 / -1; } .tile { padding: 14px 12px; } .tile span { font-size: .62rem; letter-spacing: .1em; }
   .two { grid-template-columns: 1fr; }
   .bar { grid-template-columns: 120px 1fr 36px; } .bar .tip { left: 0; }
   .top .upd span { display: none; }
 }
+
+/* the delete button at the end of each row */
+.del { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: none; color: #9A8A6A; cursor: pointer; }
+.del svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.del:hover, .del:focus-visible { color: #8E1F3F; background: #8E1F3F12; }
+.del:disabled { opacity: .4; cursor: default; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

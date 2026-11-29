@@ -12,12 +12,13 @@ The wedding website, served as plain files by GitHub Pages at [vandj.fyi](https:
 | `js/events.js` | the celebration cards, and a card opened to its full story |
 | `js/rsvp.js` | the reply form: names for every guest, the celebrations, a note |
 | `js/paper-plane.js` | the reply folding into a paper plane and flying off |
+| `js/calendar.js` | the add-to-calendar buttons after someone replies |
+| `js/photos.js` | guests uploading photos and videos, sorted by celebration |
 | `js/main.js` | starts it all; the round backdrop switch beside the monogram |
 | `css/` | one stylesheet per part, plus `art.css` listing the paintings |
 | `art/` | the paintings; `art/m/` has smaller copies for phones |
 | `v.html`, `j.html` | the links for Vanya's side (vandj.fyi/v) and Jasneal's side (vandj.fyi/j); each shows that side's celebrations. vandj.fyi on its own shows only the wedding and reception |
-| `invites/` | the couple's replies page (vandj.fyi/invites), behind a password |
-| `apps-script/Code.gs` | the Google Apps Script that writes each reply into the sheet |
+| `list/` | the couple's replies page (vandj.fyi/list), behind a password the sheet's script checks |
 
 ## Changing things
 
@@ -25,6 +26,6 @@ The wedding website, served as plain files by GitHub Pages at [vandj.fyi](https:
 - **Preview:** run `python3 -m http.server` in this folder and open <http://localhost:8000>. Replies sent from your own computer aren't posted to the sheet.
 - **Publish:** push to `main`. GitHub Pages updates the site within a minute or two.
 
-## Replies
+## Replies and photos
 
-Each reply is posted to the Apps Script web app (its link is `RSVP_URL` in `js/content.js`), which adds one row per guest to the **RSVPs** tab of the Google Sheet and keeps live totals on the **Summary** tab. The replies page reads the same tab.
+Replies, the replies page and photo uploads all go through the couple's Google Apps Script web app (its link is `RSVP_URL` in `js/content.js`), which writes to their private Google Sheet and Drive folder. The script itself is kept privately, not in this repo.

@@ -31,17 +31,16 @@
   <div class="tiles" id="tiles"></div>
   <section class="two">
     <div><h2>Who’s coming to what</h2><p class="sub">Guests at each celebration</p><div class="bars" id="events"></div></div>
-    <div><h2>By invitation</h2><p class="sub">Guests coming, by the link they replied from</p><div class="bars" id="lists"></div></div>
+    <div><h2>By invitation</h2><p class="sub">Guests coming, by the link they replied from: vandj.fyi/v, /j, or the main link</p><div class="bars" id="lists"></div></div>
   </section>
   <section>
     <h2>Replies over time</h2><p class="sub" id="timesub">Guests replied, per day</p>
     <div class="cols" id="cols"></div><div class="axis" id="axis"></div>
   </section>
   <section>
-    <h2>The guest list</h2><p class="sub">Everyone who replied together, as a party</p>
-    <div class="tools"><input type="search" id="q" placeholder="Find a guest…" aria-label="Find a guest"><span id="evf"></span><button type="button" class="chip" id="regf" aria-pressed="false">Regrets only</button></div>
-    <div class="parties" id="parties"></div>
-    <details><summary>Show every row as a table</summary><div id="table"></div></details>
+    <h2>The guest list</h2><p class="sub">Every guest who replied, grouped with their party, newest first · <span id="gcount"></span></p>
+    <div class="tools"><input type="search" id="q" placeholder="Find a guest…" aria-label="Find a guest"><span id="evf"></span><button type="button" class="chip" id="regf" aria-pressed="false">Not coming</button><button type="button" class="chip" id="oldf" aria-pressed="false" title="Replies someone later changed">Earlier replies</button></div>
+    <div id="parties"></div>
   </section>
   <section>
     <h2>Scrapbook</h2><p class="sub" id="booksub">Notes from your guests</p>

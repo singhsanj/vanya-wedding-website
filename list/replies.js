@@ -2,31 +2,27 @@
 // the totals, who is coming to what, the guest list by party and the notes. Behind a simple password.
 var EVC = { 'Mehndi': '#2F5D45', 'Sangeet & Jaggo': '#14305E', 'Haldi': '#A87A0C', 'Wedding': '#8E1F3F', 'Reception': '#4A2545' };
 var EVS = Object.keys(EVC), LISTS = ['Vanya', 'Jasneal', 'Wedding + reception'];   // vandj.fyi/v, /j, and vandj.fyi itself
+var SIDE = { 'Vanya': 'Vanya’s side', 'Jasneal': 'Jasneal’s side', 'Wedding + reception': 'Wedding + reception' };   /* how each link is named on this page */
+function side(l) { return SIDE[l] || l; }
 var STICK = ['p-humming', 'p-peacock', 'p-pom', 'p-sprig', 'p-haldi'], TAPE = ['#E7C9A0', '#C9D9B8', '#E5B8C0', '#BFCFE0', '#EAD9A6'];
-var state = { q: '', ev: '', reg: false }, DATA = null;
+var state = { q: '', ev: '', reg: false, old: false }, DATA = null;
+/* the sheet's script (the same one the site's reply form posts to). It only hands over the replies, or deletes
+   a row, when it's sent the right password; the password is kept in the script's own settings, not in this code. */
+var SCRIPT = 'https://script.google.com/macros/s/AKfycbw3h-hzdMCt8taNeVjqE6zaC06MLC0zxIhUUK-m_PxWtL0G7vfNq36p2Zjeoc7FRUxi/exec';
+var BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-/* A simple lock on this page (the sheet itself is readable by anyone with its link). The page keeps only a
-   fingerprint of the password, and once it's right, remembers that for a year in a cookie so repeat visits open straight away. */
-var PASS = '320cf0928eeee7b13ca8f1e6e090c4c9c9de10698d9211d401dd5151d1e562a3', SHEET = 'https://docs.google.com/spreadsheets/d/1eSzDrbvkWTVviFrS-i9AryB6QeRsE2A___zvlimB7jY/gviz/tq?tqx=out:json&sheet=RSVPs';
+/* The password is remembered on this device for a year (a cookie, with a backup copy), so repeat visits open straight away. */
 function keep(v) {
-  document.cookie = 'vjdash=' + (v ? v + ';max-age=31536000' : ';max-age=0') + ';path=/;SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : '');
-  try { v ? localStorage.setItem('vj-dash', v) : localStorage.removeItem('vj-dash'); } catch (e) {}
+  document.cookie = 'vjlist=' + (v ? encodeURIComponent(v) + ';max-age=31536000' : ';max-age=0') + ';path=/list;SameSite=Strict' + (location.protocol === 'https:' ? ';Secure' : '');
+  try { v ? localStorage.setItem('vj-list', v) : localStorage.removeItem('vj-list'); } catch (e) {}
 }
-function remembered() { var c = /(?:^|; )vjdash=([0-9a-f]+)/.exec(document.cookie); if (c) return c[1]; try { return localStorage.getItem('vj-dash') || ''; } catch (e) { return ''; } }
-function fingerprint(pw) {
-  return crypto.subtle.digest('SHA-256', new TextEncoder().encode('vaneal:' + pw)).then(function (b) {
-    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+function remembered() { var c = /(?:^|; )vjlist=([^;]+)/.exec(document.cookie); if (c) return decodeURIComponent(c[1]); try { return localStorage.getItem('vj-list') || ''; } catch (e) { return ''; } }
+/* ask the script for every row; it answers "no" if the password is wrong */
+function fetchRows(key) {
+  return fetch(SCRIPT, { method: 'POST', body: new URLSearchParams({ action: 'list', key: key }) }).then(function (r) { return r.text(); }).then(function (t) {
+    if (t === 'no') return null;
+    return JSON.parse(t).rows.filter(function (r) { return r.guest && r.party; });
   });
-}
-/* the sheet's rows, one per guest, from Google's table feed */
-function sheetRows(txt) {
-  var t = JSON.parse(txt.slice(txt.indexOf('(') + 1, txt.lastIndexOf(')'))).table;
-  return t.rows.map(function (r) {
-    var c = r.c.map(function (x) { return x ? x.v : ''; });
-    var p = /Date\(([\d,]+)\)/.exec(c[0]), n = p ? p[1].split(',').map(Number) : [];
-    var at = p ? new Date(n[0], n[1], n[2], n[3] || 0, n[4] || 0, n[5] || 0, +c[1] || 0) : new Date(c[0]); /* party # as milliseconds: same-day replies keep their order */
-    return { at: at.toISOString(), party: +c[1], of: String(c[2]), guest: String(c[3]), coming: String(c[4]), list: String(c[5]), note: String(c[6] || ''), status: String(c[7]) };
-  }).filter(function (r) { return r.guest && r.party; });
 }
 function fmtDay(d) { return d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }); }
 
@@ -46,12 +42,13 @@ function sample() {
 }
 
 function load() {
-  var b = document.getElementById('banner');
-  if (remembered() !== PASS) return lock('');
+  var b = document.getElementById('banner'), key = remembered();
+  if (!key) return lock('');
   document.body.classList.remove('locked');
   document.getElementById('upd').innerHTML = 'Loading…';
-  fetch(SHEET).then(function (r) { return r.text(); }).then(function (t) {
-    b.hidden = true; show({ rows: sheetRows(t) });
+  fetchRows(key).then(function (rows) {
+    if (!rows) { keep(''); return lock('That password no longer works. Enter the new one.'); }
+    b.hidden = true; show({ rows: rows });
   }).catch(function () { b.hidden = false; b.textContent = 'Couldn’t reach the sheet just now. Check your connection and press Refresh.'; document.getElementById('upd').textContent = ''; });
 }
 
@@ -69,17 +66,22 @@ function show(d) {
   document.getElementById('tiles').innerHTML =
     '<div class="tile hero"><span>Guests coming</span><b>' + coming.length + '</b><small>from ' + (P.length - regrets.length) + (P.length - regrets.length === 1 ? ' party' : ' parties') + '</small><img src="../art/m/p-peacock.webp" alt=""></div>' +
     '<div class="tile"><span>Parties replied</span><b>' + P.length + '</b></div>' +
-    '<div class="tile"><span>Sending regrets</span><b>' + regrets.length + '</b><small>' + (regrets.length === 1 ? 'party' : 'parties') + '</small></div>' +
+    '<div class="tile"><span>Not coming</span><b>' + regrets.length + '</b><small>' + (regrets.length === 1 ? 'party' : 'parties') + '</small></div>' +
     '<div class="tile"><span>Notes for you</span><b>' + notes.length + '</b><small><a href="#book">read them ↓</a></small></div>';
 
   function bars(el, items) {
     var max = Math.max.apply(null, items.map(function (i) { return i.v; }).concat(1));
     document.getElementById(el).innerHTML = items.map(function (i) {
-      return '<div class="bar" tabindex="0"><span class="nm">' + (i.c ? '<i style="background:' + i.c + '"></i>' : '') + esc(i.k) + '</span><div class="tr"><div class="fl" style="width:' + (100 * i.v / max) + '%"></div></div><span class="v">' + i.v + '</span><span class="tip">' + esc(i.tip) + '</span></div>';
+      return '<div class="bar" tabindex="0"><span class="nm">' + (i.c ? '<i style="background:' + i.c + '"></i>' : '') + esc(i.k) + (i.sub ? '<small>' + esc(i.sub) + '</small>' : '') + '</span><div class="tr"><div class="fl" style="width:' + (100 * i.v / max) + '%"></div></div><span class="v">' + i.v + '</span><span class="tip">' + esc(i.tip) + '</span></div>';
     }).join('');
   }
   bars('events', EVS.map(function (e) { var n = coming.filter(function (r) { return r.coming.indexOf(e) >= 0; }); var pn = {}; n.forEach(function (r) { pn[r.party] = 1; }); return { k: e, c: EVC[e], v: n.length, tip: n.length + ' guests from ' + Object.keys(pn).length + (Object.keys(pn).length === 1 ? ' party' : ' parties') }; }));
-  bars('lists', LISTS.concat(coming.map(function (r) { return r.list; }).filter(function (l, i, a) { return l && LISTS.indexOf(l) < 0 && a.indexOf(l) === i; })).map(function (l) { var n = coming.filter(function (r) { return r.list === l; }).length; return { k: l, v: n, tip: n + ' guests (' + Math.round(100 * n / Math.max(1, coming.length)) + '% of everyone coming)' }; }));
+  bars('lists', LISTS.concat(cur.map(function (r) { return r.list; }).filter(function (l, i, a) { return l && LISTS.indexOf(l) < 0 && a.indexOf(l) === i; })).map(function (l) {
+    var n = coming.filter(function (r) { return r.list === l; }).length;
+    var ps = P.filter(function (p) { return p[0].list === l; }), no = ps.filter(function (p) { return p[0].coming === 'Sending regrets'; }).length;
+    return { k: side(l), sub: ps.length + (ps.length === 1 ? ' party' : ' parties') + ' replied' + (no ? ', ' + no + ' not coming' : ''), v: n,
+      tip: n + ' guests coming (' + Math.round(100 * n / Math.max(1, coming.length)) + '% of everyone coming)' };
+  }));
 
   /* guests replied per day, from the first reply to today (days keyed by calendar date, so a clock change can't shift them) */
   function dk(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -98,7 +100,7 @@ function show(d) {
 
   /* filter chips: one per celebration */
   document.getElementById('evf').innerHTML = EVS.map(function (e) { return '<button type="button" class="chip" data-ev="' + esc(e) + '" aria-pressed="' + (state.ev === e) + '"><i style="background:' + EVC[e] + '"></i>' + esc(e) + '</button>'; }).join(' ');
-  renderParties(P);
+  renderParties();
 
   document.getElementById('booksub').textContent = notes.length ? notes.length + (notes.length === 1 ? ' note' : ' notes') + ' from your guests' : 'Notes from your guests will gather here.';
   document.getElementById('book').innerHTML = notes.map(function (p, i) {
@@ -107,29 +109,40 @@ function show(d) {
     return '<figure class="note" style="--r:' + ((i * 37 % 7) - 3) * .6 + 'deg;--tape:' + TAPE[i % TAPE.length] + '"><p>' + esc(r.note) + '</p><div class="by">' + esc(by) + '</div><div class="when">' + fmtDay(new Date(r.at)) + '</div>' + (i % 3 === 0 ? '<img src="../art/m/' + STICK[(i / 3) % STICK.length] + '.webp" alt="">' : '') + '</figure>';
   }).join('') || '<p class="empty">No notes yet.</p>';
 
-  document.getElementById('table').innerHTML = '<table class="raw"><thead><tr><th>Party</th><th>Guest</th><th>Coming to</th><th>Invitation</th><th>Received</th><th>Status</th></tr></thead><tbody>' +
-    d.rows.map(function (r) { return '<tr><td>' + r.party + '</td><td>' + esc(r.guest) + '</td><td>' + esc(r.coming) + '</td><td>' + esc(r.list) + '</td><td>' + fmtDay(new Date(r.at)) + '</td><td>' + esc(r.status) + '</td></tr>'; }).join('') + '</tbody></table>';
 }
 
-function renderParties(P) {
-  if (!P) { var cur = DATA.rows.filter(function (r) { return r.status !== 'replaced'; }), ps = {}; cur.forEach(function (r) { (ps[r.party] = ps[r.party] || []).push(r); }); P = Object.keys(ps).map(function (k) { return ps[k]; }).sort(function (a, b) { return a[0].at < b[0].at ? 1 : -1; }); }
+/* the guest list: every guest on a row, the guests who replied together grouped as a party, newest first */
+function renderParties() {
+  var rows = DATA.rows.filter(function (r) { return state.old || r.status !== 'replaced'; }), ps = {};
+  rows.forEach(function (r) { (ps[r.party] = ps[r.party] || []).push(r); });
+  var P = Object.keys(ps).map(function (k) { return ps[k]; }).sort(function (a, b) { return a[0].at < b[0].at ? 1 : -1; });
   var q = state.q.toLowerCase();
   var shown = P.filter(function (p) {
     if (state.reg && p[0].coming !== 'Sending regrets') return false;
     if (state.ev && p[0].coming.indexOf(state.ev) < 0) return false;
-    return !q || p.some(function (r) { return r.guest.toLowerCase().indexOf(q) >= 0; });
+    return !q || p.some(function (r) { return r.guest.toLowerCase().indexOf(q) >= 0 || r.of.toLowerCase().indexOf(q) >= 0; });
   });
-  document.getElementById('parties').innerHTML = shown.map(function (p) {
-    var r = p[0], no = r.coming === 'Sending regrets';
-    return '<article class="party' + (no ? ' no' : '') + '"><h3>' + esc(r.of) + '<small>' + (no ? 'Regrets' : 'Party of ' + p.length) + '</small></h3><ul>' + p.map(function (x) { return '<li>' + esc(x.guest) + '</li>'; }).join('') + '</ul>' +
-      (no ? '' : '<div class="ev">' + EVS.filter(function (e) { return r.coming.indexOf(e) >= 0; }).map(function (e) { return '<span style="background:' + EVC[e] + '">' + esc(e) + '</span>'; }).join('') + '</div>') +
-      '<div class="meta">' + esc(r.list) + ' · ' + fmtDay(new Date(r.at)) + (r.note ? ' · left a note' : '') + '</div></article>';
-  }).join('') || '<p class="empty">No one matches.</p>';
+  var n = shown.reduce(function (t, p) { return t + p.length; }, 0);
+  document.getElementById('gcount').textContent = n + (n === 1 ? ' guest' : ' guests') + ' in ' + shown.length + (shown.length === 1 ? ' party' : ' parties');
+  document.getElementById('parties').innerHTML = !shown.length ? '<p class="empty">No one matches.</p>' :
+    '<table class="glist"><thead><tr><th>Guest</th><th>Coming to</th><th class="wide">Invitation</th><th class="wide">Replied</th><th><span class="sr">Delete</span></th></tr></thead>' +
+    shown.map(function (p) {
+      var r = p[0], no = r.coming === 'Sending regrets', old = r.status === 'replaced', span = ' rowspan="' + p.length + '"';
+      var evs = no ? '<span class="nope">Not coming</span>' : EVS.filter(function (e) { return r.coming.indexOf(e) >= 0; }).map(function (e) { return '<span class="tag" style="--c:' + EVC[e] + '">' + esc(e) + '</span>'; }).join('');
+      return '<tbody class="pty' + (no ? ' no' : '') + (old ? ' old' : '') + '">' + p.map(function (x, i) {
+        return '<tr>' +
+          '<td class="who">' + (i ? '' : '<span class="pn">' + 'Party of ' + p.length + (old ? ' · replaced by a newer reply' : '') + (r.note ? ' · left a note' : '') + '</span>') +
+            '<b>' + esc(x.guest) + '</b>' + (i ? '' : '<span class="mob">' + esc(side(r.list)) + ' · ' + fmtDay(new Date(r.at)) + '</span>') + '</td>' +
+          (i ? '' : '<td class="evs"' + span + '><div class="tags">' + evs + '</div></td><td class="wide"' + span + '>' + esc(side(r.list)) + '</td><td class="wide when"' + span + '>' + fmtDay(new Date(r.at)) + '</td>') +
+          '<td class="x"><button type="button" class="del" data-party="' + r.party + '" data-guest="' + esc(x.guest) + '" title="Delete this row" aria-label="Delete ' + esc(x.guest) + '">' + BIN + '</button></td></tr>';
+      }).join('') + '</tbody>';
+    }).join('') + '</table>';
 }
 
 document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value; renderParties(); });
 document.getElementById('evf').addEventListener('click', function (e) { var b = e.target.closest('[data-ev]'); if (!b) return; state.ev = state.ev === b.dataset.ev ? '' : b.dataset.ev; [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', String(c.dataset.ev === state.ev)); }); renderParties(); });
 document.getElementById('regf').addEventListener('click', function () { state.reg = !state.reg; this.setAttribute('aria-pressed', String(state.reg)); renderParties(); });
+document.getElementById('oldf').addEventListener('click', function () { state.old = !state.old; this.setAttribute('aria-pressed', String(state.old)); renderParties(); });
 document.getElementById('refresh').addEventListener('click', load);
 function lock(msg) {
   document.body.classList.add('locked');
@@ -139,11 +152,32 @@ function lock(msg) {
 document.getElementById('lockf').addEventListener('submit', function (e) {
   e.preventDefault();
   var v = e.target.pw.value.trim(); if (!v) return;
-  fingerprint(v).then(function (h) {
-    if (h !== PASS) return lock('That password didn’t work. Try again.');
-    keep(h); load();
-  });
+  var go = e.target.querySelector('button'); if (go) go.disabled = true;
+  fetchRows(v).then(function (rows) {
+    if (go) go.disabled = false;
+    if (!rows) return lock('That password didn’t work. Try again.');
+    keep(v); document.body.classList.remove('locked'); document.getElementById('banner').hidden = true; show({ rows: rows });
+  }, function () { if (go) go.disabled = false; lock('Couldn’t reach the sheet just now. Check your connection.'); });
 });
+document.getElementById('parties').addEventListener('click', function (e) {
+  var b = e.target.closest('.del'); if (!b) return;
+  var party = b.dataset.party, guest = b.dataset.guest;
+  if (!confirm('Delete ' + guest + ' (party ' + party + ') from the sheet? This can’t be undone.')) return;
+  var gone = function () {
+    DATA.rows = DATA.rows.filter(function (r) { return !(String(r.party) === party && r.guest === guest); });
+    show(DATA);
+  };
+  if (/sample/.test(location.search)) return gone();
+  var k = remembered(); if (!k) return lock('');
+  b.disabled = true;
+  fetch(SCRIPT, { method: 'POST', body: new URLSearchParams({ action: 'delete', key: k, party: party, guest: guest }) }).then(function (r) { return r.text(); }).then(function (t) {
+    if (t === 'deleted' || t === 'none') return gone();   /* none: it was already gone */
+    b.disabled = false;
+    if (t === 'no') { keep(''); return lock('That password no longer works. Enter the new one.'); }
+    alert('That didn’t delete. Try again in a moment.');
+  }, function () { b.disabled = false; alert('Couldn’t reach the sheet. Check your connection and try again.'); });
+});
+
 /* ?sample shows made-up replies, to preview the page without real data */
 if (/sample/.test(location.search)) {
   document.body.classList.remove('locked');

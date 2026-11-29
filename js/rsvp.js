@@ -42,7 +42,10 @@ function startRsvp() {
         list: LIST_NAME, website: f.website.value,   // website: a hidden field only bots fill in
       }),
     }).then(() => 'ok', () => 'fail');
-    const thanks = events.length ? `Thank you, ${first}. We can’t wait to celebrate with you.` : `Thank you for letting us know, ${first}. You’ll be missed.`;
+    const safe = first.replace(/[<>&"]/g, '');
+    const note = events.length
+      ? { title: `Thank you, ${safe}`, text: 'We can’t wait to celebrate with you.', extra: calendarButtons(events) }
+      : { title: `We’ll miss you, ${safe}`, text: 'Thank you for letting us know.' };
     Promise.all([sent, flyReply(card, who)]).then(([result]) => {
       if (result === 'fail') {
         flyBack(card);
@@ -50,7 +53,7 @@ function startRsvp() {
         ok.hidden = false;
         return;
       }
-      landed(card, result === 'preview' ? thanks + ' (Preview: nothing was sent.)' : thanks);
+      landed(card, note);
     });
   });
 }
