@@ -30,7 +30,7 @@
 <header class="nav">
   <a class="logo" href="#home" data-go="home" aria-label="Vanya &amp; Jasneal, home"></a>
   <nav aria-label="Main">
-    <a href="#events" data-go="events">Events</a><a href="#photos" data-go="photos">Photos</a><a class="cta" href="#rsvp" data-go="rsvp">RSVP</a>
+    <a href="#events" data-go="events">Events</a><a href="#photos" data-go="photos" id="phnav">Photos</a><a class="cta" href="#rsvp" data-go="rsvp">RSVP</a>
   </nav>
 </header>
 
@@ -90,7 +90,7 @@
     </div>
   </section>
   <!-- photos: a link to the shared Google Drive folder (PHOTOS_URL in js/content.js) -->
-  <section class="sec" id="photos" aria-labelledby="phh">
+  <section class="sec" id="photos" aria-labelledby="phh" hidden>
     <div class="ph-vine" aria-hidden="true"></div>
     <div class="ph-in">
       <p class="rs3-orn" aria-hidden="true"></p>

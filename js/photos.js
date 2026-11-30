@@ -48,7 +48,43 @@ async function uploadOne(file, who, event, trap, progress) {
   catch (e) { if (e.message !== 'blocked') throw e; await sendRelayed(url, file, progress); }
 }
 
+// for now the Photos section stays out of sight until uploads open (or ?photos=open); tapping the monogram shows it
+// Photos is not part of the scrolling page: the "Photos" link in the header opens it on its own, over the page,
+// and the close button, Esc, the browser's back button or any other header link returns to the page.
+function photosSheet() {
+  const sec = document.getElementById('photos');
+  const shut = document.createElement('button');
+  shut.type = 'button'; shut.className = 'ph-x'; shut.innerHTML = '<span aria-hidden="true">←</span> Back to the celebrations';
+  sec.prepend(shut);
+  const open = () => {
+    if (!sec.hidden) return;
+    sec.hidden = false; document.body.classList.add('ph-on'); sec.scrollTop = 0;
+    if (location.hash !== '#photos') history.pushState({ photos: 1 }, '', location.pathname + location.search + '#photos');
+    shut.focus({ preventScroll: true });
+  };
+  // how: 'history' (the back button did it), 'jump' (another header link: stay put in history so its scroll isn't undone), or back a step
+  const close = how => {
+    if (sec.hidden) return;
+    sec.hidden = true; document.body.classList.remove('ph-on');
+    if (how === 'history' || location.hash !== '#photos') return;
+    if (how !== 'jump' && history.state?.photos) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+  };
+  shut.addEventListener('click', () => close());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('popstate', () => location.hash === '#photos' ? open() : close('history'));
+  // header links: Photos opens the sheet; anything else (Events, RSVP, the monogram) closes it first
+  document.querySelector('.nav').addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.dataset.go === 'photos') { e.preventDefault(); e.stopPropagation(); open(); }
+    else close('jump');
+  }, true);
+  if (location.hash === '#photos') { sec.hidden = false; document.body.classList.add('ph-on'); }
+}
+
 function startPhotos() {
+  photosSheet();
   const f = document.getElementById('phf'), input = document.getElementById('phfile'), drop = document.getElementById('phdrop');
   const list = document.getElementById('phlist'), done = document.getElementById('phdone');
   const queue = []; let busy = false, sent = 0;

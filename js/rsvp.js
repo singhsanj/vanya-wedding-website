@@ -44,7 +44,7 @@ function startRsvp() {
     }).then(() => 'ok', () => 'fail');
     const safe = first.replace(/[<>&"]/g, '');
     const note = events.length
-      ? { title: `Thank you, ${safe}`, text: 'We can’t wait to celebrate with you.', extra: calendarButtons(events) }
+      ? { title: `Thank you, ${safe}`, text: 'We can’t wait to celebrate with you.', extra: calendarButtons(events) + stayButtons() }
       : { title: `We’ll miss you, ${safe}`, text: 'Thank you for letting us know.' };
     Promise.all([sent, flyReply(card, who)]).then(([result]) => {
       if (result === 'fail') {

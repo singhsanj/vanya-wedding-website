@@ -14,7 +14,7 @@ The wedding website, served as plain files by GitHub Pages at [vandj.fyi](https:
 | `js/paper-plane.js` | the reply folding into a paper plane and flying off |
 | `js/calendar.js` | the add-to-calendar buttons after someone replies |
 | `js/photos.js` | guests uploading photos and videos, sorted by celebration |
-| `js/main.js` | starts it all; the round backdrop switch beside the monogram |
+| `js/main.js` | starts it all; the settings menu beside the monogram (backdrop, haze behind the names: choices the couple are still making) |
 | `css/` | one stylesheet per part, plus `art.css` listing the paintings |
 | `art/` | the paintings; `art/m/` has smaller copies for phones |
 | `v.html`, `j.html` | the links for Vanya's side (vandj.fyi/v) and Jasneal's side (vandj.fyi/j); each shows that side's celebrations. vandj.fyi on its own shows only the wedding and reception |

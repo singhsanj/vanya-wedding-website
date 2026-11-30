@@ -25,21 +25,12 @@ h1, h2, h3 { text-wrap: balance; }
   .nav { -webkit-backdrop-filter: none; backdrop-filter: none; }   /* phones: blur costs too much memory */
 }
 
-/* the backdrop switch: a small round thumbnail of the next backdrop (js/main.js) */
-.bgsw { display: flex; gap: 7px; margin-right: auto; margin-left: 6px; }
-.bgsw button { flex: none; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid #A9843A80; cursor: pointer; opacity: .7; background: none; background-size: cover; transition: opacity .2s, box-shadow .2s; }
-.bgsw button[data-bg="northhead"] { background-image: var(--a-bg-northhead); background-position: 50% 40%; }
-.bgsw button[data-bg="lake"] { background-image: var(--a-bg-lake); background-position: 50% 80%; }
-.bgsw button[data-bg="sunset"] { background-image: var(--a-bg-sunset); background-position: 65% 50%; }
-.bgsw button:hover, .bgsw button:focus-visible { opacity: 1; }
+/* narrow phones: a smaller monogram and a tighter header */
 @media (max-width: 380px) {
   .logo { width: 42px; }
-  .bgsw { gap: 5px; margin-left: 2px; }
-  .bgsw button { width: 19px; height: 19px; }
   .nav nav { gap: 10px; }
   .nav nav a.cta { padding: 14px 16px; }
 }
-.bgsw button[aria-pressed="true"] { opacity: 1; border-color: #A9843A; box-shadow: 0 0 0 2px #FBFAF6, 0 0 0 3.2px #A9843A; }   /* the one showing: ringed in gold */
 
 /* ---------- buttons: the hero's RSVP and Events, the header's RSVP and "Send our reply" ---------- */
 .btn { text-decoration: none; cursor: pointer; display: inline-block; }
@@ -56,3 +47,25 @@ footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ---------- the settings menu beside the monogram (js/main.js) ---------- */
+.set { position: relative; margin-right: auto; margin-left: 6px; }
+.set-b { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: #8A6D33; cursor: pointer; opacity: .75; transition: opacity .2s, background .2s; }
+.set-b svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.set-b:hover, .set-b:focus-visible, .set-b[aria-expanded="true"] { opacity: 1; background: #A9843A1a; }
+.set-p { position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; width: 248px; padding: 16px 16px 14px; display: grid; gap: 10px;
+  background: #FBFAF6; border: 1px solid #D9C79E; border-radius: 6px; box-shadow: 0 14px 30px -14px #26402F55; color: var(--ink); }
+.set-p[hidden] { display: none; }
+.set-h { font: 500 .7rem/1 "Jost", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #7C6A44; }
+.set-bg { display: grid; gap: 4px; }
+.set-bg button { display: flex; align-items: center; gap: 10px; padding: 5px 6px; border: 0; border-radius: 4px; background: none; font: 400 .9rem/1 "Jost", sans-serif; color: inherit; text-align: left; cursor: pointer; }
+.set-bg button:hover { background: #F1E8D4; }
+.set-bg i { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #A9843A80; background-size: cover; }
+.set-bg [data-bg="northhead"] i { background-image: var(--a-bg-northhead); background-position: 50% 40%; }
+.set-bg [data-bg="lake"] i { background-image: var(--a-bg-lake); background-position: 50% 80%; }
+.set-bg [data-bg="sunset"] i { background-image: var(--a-bg-sunset); background-position: 65% 50%; }
+.set-bg [aria-pressed="true"] { font-weight: 500; }
+.set-bg [aria-pressed="true"] i { border-color: #A9843A; box-shadow: 0 0 0 2px #FBFAF6, 0 0 0 3.2px #A9843A; }
+.set-t { display: flex; align-items: center; gap: 10px; padding: 10px 6px 0; border-top: 1px solid #E8DCC0; font: 400 .9rem/1.2 "Jost", sans-serif; cursor: pointer; }
+.set-t input { width: 17px; height: 17px; accent-color: #2C5A3C; margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

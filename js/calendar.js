@@ -17,7 +17,7 @@ function calEvent(e) {
     name: e.name, id: e.name.toLowerCase().replace(/[^a-z]+/g, '-'),
     title: `${e.name} · Vanya & Jasneal`,
     start: stamp(start), end: stamp(end),
-    where: `${e.at}, ${p.address}` + (p.priv ? ' (exact address to come)' : ''),
+    where: `${e.at}, ${p.address}`,
     about: [e.short + '.', ...(e.schedule || []).map(([t, w]) => `${t}  ${w}`), 'What to wear: ' + e.wear, site].join('\n'),
   };
 }
@@ -51,4 +51,11 @@ function calendarButtons(names) {
     cals.map(c => `<a href="${googleLink(c)}" target="_blank" rel="noopener">${c.name} <span aria-hidden="true">↗</span></a>`).join('') + '</div></div>';
   return `<div class="cal"><p class="cal-h">Add ${one ? 'it' : 'them'} to your calendar</p><div class="cal-row">` +
     `<a class="cal-b" href="${icsFile(cals)}" download="vanya-jasneal.ics">Apple · Outlook</a>${google}</div>${list}</div>`;
+}
+
+// after a yes: the hotels holding rooms for guests, each opening its own booking page
+function stayButtons() {
+  if (!HOTELS.length) return '';
+  return `<div class="cal stay"><p class="cal-h">Need a place to stay?</p><p class="stay-t">We’ve set aside rooms at a special rate for our guests at two hotels.</p><div class="cal-row">` +
+    HOTELS.map(h => `<a class="cal-b" href="${h.url}" target="_blank" rel="noopener">${h.name} <span aria-hidden="true">↗</span></a>`).join('') + '</div></div>';
 }

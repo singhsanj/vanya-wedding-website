@@ -6,11 +6,16 @@ const REPLY_BY = 'February 1, 2027';
 // the shared Google Drive folder guests add their photos to (set its sharing to "Anyone with the link: Editor")
 // guests can upload photos from when the first celebration starts (vandj.fyi/?photos=open opens it early, for testing)
 const PHOTOS_OPEN = '2027-07-06T17:00:00-06:00';
+// the two hotels holding rooms at a group rate for our guests (shown on the thank-you note after a reply)
+const HOTELS = [
+  { name: 'Hampton by Hilton', url: 'https://www.hilton.com/en/attend-my-event/yycaphx-vnj-7bbb380f-ce01-4fa6-b483-729a901f6ed0/' },
+  { name: 'Homewood Suites by Hilton', url: 'https://www.hilton.com/en/attend-my-event/yychwhw-vnj-b8fd425c-1f63-410f-b059-1411fe09c6d8/' },
+];
 const PHOTOS_URL = 'https://drive.google.com/drive/folders/1lzv2aita0vLEqfwGmLuj5_H0zek2ifAR';
 
 // priv: the address is shared with guests privately, so there's no map link
 const PLACES = {
-  'Dhaliwal house': { address: 'Rocky View County, AB', note: 'We’ll share the exact address with guests.', priv: true },
+  'Dhaliwal House': { address: 'Rocky View County, AB', priv: true },
   'Venice Banquet Hall': { address: '4310 104 Ave NE #2202, Calgary' },
   'Empire Estate': { address: '284065 Township Rd 245A, Rocky View County, AB' },
   'Empire Banquet Hall': { address: '4826 11 St NE, Calgary, AB' },
@@ -24,7 +29,7 @@ const PLACES = {
 const EVENTS = [
   {
     for: 'vj', name: 'Mehndi', hindi: 'मेहंदी', day: 6, weekday: 'Tuesday', time: '5 pm', ends: '10 pm',
-    at: 'Dhaliwal house',
+    at: 'Dhaliwal House',
     short: 'The henna ceremony',
     about: 'A mehndi for both families: henna for anyone who wants a design, with songs and food. It’s relaxed, so come for as long as you like.',
     meaning: 'Henna is a blessing for the bride. The deeper the colour, the saying goes, the deeper the love, and the groom’s name is often hidden somewhere in the design for him to find.',
@@ -42,7 +47,7 @@ const EVENTS = [
   },
   {
     for: 'vj', name: 'Haldi', hindi: 'हल्दी', day: 8, weekday: 'Thursday', time: '4 pm', ends: '7 pm',
-    at: 'Dhaliwal house',
+    at: 'Dhaliwal House',
     short: 'Turmeric paste and blessing for the couple',
     about: 'Family and friends smear turmeric paste on the couple for luck and a glow before the wedding. It’s messy and very fun.',
     meaning: 'Turmeric is a blessing of purity. It is said to cleanse the couple before the wedding, and it leaves them glowing.',

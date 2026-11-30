@@ -14,7 +14,7 @@ const picture = e => `<div class="o2-pic${e.art.startsWith('p-') ? ' mul' : ''}$
 function whereLine(e) {
   const p = PLACES[e.at];
   return p.priv
-    ? `<b>${e.at}</b><span>${p.address} · address to guests</span>`
+    ? `<b>${e.at}</b><span>${p.address}</span>`
     : `<a href="${mapLink(e.at)}" target="_blank" rel="noopener"><b class="ln">${e.at} <small>↗</small></b><span>${p.address}</span></a>`;
 }
 
