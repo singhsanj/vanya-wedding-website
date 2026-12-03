@@ -2,10 +2,10 @@
 // short: the line under each name. drive: from the hotels (northeast Calgary, by the airport). map: what Google Maps searches for.
 // img: the watercolour (art/<img>.webp, with a smaller copy in art/m/).
 const SIGHTS = [
-  { name: 'Calgary Stampede', drive: '25 min', img: 't-stampede', map: 'Stampede Park, Calgary, AB', short: 'July 9–18: rodeo, midway and fireworks' },
-  { name: 'Drumheller', drive: '1 h 30 min', img: 't-drum', map: 'Royal Tyrrell Museum, Drumheller, AB', short: 'Hoodoos and dinosaurs' },
-  { name: 'Banff', drive: '1 h 45 min', img: 't-banff', map: 'Banff, AB', short: 'Hot springs and the gondola' },
-  { name: 'Lake Louise', drive: '2 h 15 min', img: 't-louise', map: 'Lake Louise, AB', short: 'The glacier lake and red canoes' },
+  { name: 'Calgary Stampede', drive: '25 min', img: 't-stampede', map: 'Stampede Park, Calgary, AB', short: 'The world-famous Canadian rodeo, July 9–18 only' },
+  { name: 'Drumheller', drive: '1 h 30 min', img: 't-drum', map: 'Royal Tyrrell Museum, Drumheller, AB', short: 'Alberta’s hoodoos and the Royal Tyrrell dinosaur museum' },
+  { name: 'Banff', drive: '1 h 45 min', img: 't-banff', map: 'Banff, AB', short: 'The mountain town, with hot springs and the gondola' },
+  { name: 'Lake Louise', drive: '2 h 15 min', img: 't-louise', map: 'Lake Louise, AB', short: 'The turquoise glacier lake, for canoeing and hikes' },
 ];
 
 const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
