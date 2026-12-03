@@ -51,9 +51,10 @@ body[data-bg="sunset"] { --bgart: var(--a-bg-sunset); --bgpos: 50% 45%; }
 /* ---------- the names ---------- */
 .og-t { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 6; width: min(860px, 92cqw); text-align: center; display: grid; justify-items: center; gap: 12px; color: #26402F; }
 /* above the names: Shri Ganesh on Vanya's list only (js/main.js) */
-.og-t .mark { display: grid; place-items: center; margin-bottom: 2px; }
+.og-t .mark { display: grid; place-items: center; gap: 10px; margin-bottom: 2px; }
+.og-t .pre { font: 400 1.05rem/1 "Tiro Devanagari Hindi", serif; color: #A67C2E; }
 .og-t .ganesh { display: block; height: clamp(58px, 10cqmin, 96px); aspect-ratio: 270 / 420; background: var(--a-ganesh) center / contain no-repeat;
-  filter: brightness(1.12) saturate(1.9) contrast(1.15) drop-shadow(0 0 10px #FFF6DCcc) drop-shadow(0 0 3px #FFE9A8); }
+  filter: brightness(1.04) saturate(1.5) contrast(1.08) drop-shadow(0 0 8px #FFF6DCaa) drop-shadow(0 0 2px #FFE9A8aa); }
 .og-t h1 { font: 500 clamp(3.3rem, 11cqmin, 7.4rem)/1 "Cormorant Garamond", serif; }
 .og-t h1 i { color: #A67C2E; font-weight: 400; }
 .og-t .when { font: 500 clamp(1.02rem, 2.4cqmin, 1.3rem)/1.4 "Jost", sans-serif; margin-top: 8px; }
@@ -62,6 +63,8 @@ body[data-bg="sunset"] { --bgart: var(--a-bg-sunset); --bgpos: 50% 45%; }
   .og-t { top: 33cqh; transform: translateX(-50%); gap: 8px; }
   .og-t h1 { font-size: 2.95rem; }
   .og-t .ganesh { height: 54px; }
+  /* on phones Ganesh hangs between the two lanterns, level with their glass (js/garden.js hangs them ~21% down) */
+  .og-t .ganesh { position: absolute; left: 50%; top: calc(21cqh - 33cqh); translate: -50% -50%; }
 }
 
 /* ---------- the jasmine vines along the top, moving in a slow breeze ---------- */

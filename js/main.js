@@ -56,11 +56,10 @@ document.addEventListener('click', e => {
   document.getElementById(a.dataset.go).scrollIntoView();
 });
 
-// the mark above the names: Shri Ganesh on Vanya's side only
+// the mark above the names: Shri Ganesh (Vanya's side only) over ॥ श्री गणेशाय नमः ॥
 function heroMark() {
   const m = document.getElementById('mark');
-  if (LIST === 'v') m.innerHTML = '<i class="ganesh" role="img" aria-label="Shri Ganesh"></i>';
-  else return;
+  m.innerHTML = (LIST === 'v' ? '<i class="ganesh" role="img" aria-label="Shri Ganesh"></i>' : '') + '<span class="pre" lang="hi">॥ श्री गणेशाय नमः ॥</span>';
   m.hidden = false;
 }
 

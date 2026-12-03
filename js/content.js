@@ -8,8 +8,8 @@ const REPLY_BY = 'February 1, 2027';
 const PHOTOS_OPEN = '2027-07-06T17:00:00-06:00';
 // the two hotels holding rooms at a group rate for our guests (shown on the thank-you note after a reply)
 const HOTELS = [
-  { name: 'Hampton by Hilton', place: 'Calgary Airport North', map: 'Hampton by Hilton Calgary Airport North, 2021 100 Ave NE, Calgary, AB', url: 'https://www.hilton.com/en/attend-my-event/yycaphx-vnj-7bbb380f-ce01-4fa6-b483-729a901f6ed0/' },
-  { name: 'Homewood Suites by Hilton', place: 'Calgary Airport', map: 'Homewood Suites by Hilton Calgary Airport, 2021 100 Ave NE, Calgary, AB', url: 'https://www.hilton.com/en/attend-my-event/yychwhw-vnj-b8fd425c-1f63-410f-b059-1411fe09c6d8/' },
+  { name: 'Hampton by Hilton', map: 'Hampton by Hilton Calgary Airport North, 2021 100 Ave NE, Calgary, AB', url: 'https://www.hilton.com/en/attend-my-event/yycaphx-vnj-7bbb380f-ce01-4fa6-b483-729a901f6ed0/' },
+  { name: 'Homewood Suites by Hilton', map: 'Homewood Suites by Hilton Calgary Airport, 2021 100 Ave NE, Calgary, AB', url: 'https://www.hilton.com/en/attend-my-event/yychwhw-vnj-b8fd425c-1f63-410f-b059-1411fe09c6d8/' },
 ];
 const PHOTOS_URL = 'https://drive.google.com/drive/folders/1lzv2aita0vLEqfwGmLuj5_H0zek2ifAR';
 

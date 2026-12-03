@@ -18,6 +18,6 @@ function startStay() {
     `<h4>${s.name}</h4><p class="st-drive">${CAR}${s.drive}<span> from the hotels</span></p><p class="st-tx">${s.short}</p>` +
     `<a class="st-pin" href="${mapUrl(s.map)}" target="_blank" rel="noopener">${PIN}Map</a></li>`).join('');
   document.getElementById('sthotels').innerHTML = HOTELS.map(h =>
-    `<li><b>${h.name}</b><small>${h.place}</small><span class="st-acts"><a class="st-b" href="${h.url}" target="_blank" rel="noopener">Book at our rate <span aria-hidden="true">↗</span></a>` +
+    `<li><b>${h.name}</b><span class="st-acts"><a class="st-b" href="${h.url}" target="_blank" rel="noopener">Book at our rate <span aria-hidden="true">↗</span></a>` +
     `<a class="st-pin" href="${mapUrl(h.map)}" target="_blank" rel="noopener">${PIN}Map</a></span></li>`).join('');
 }
