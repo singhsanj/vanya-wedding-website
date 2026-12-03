@@ -53,9 +53,7 @@ function calendarButtons(names) {
     `<a class="cal-b" href="${icsFile(cals)}" download="vanya-jasneal.ics">Apple · Outlook</a>${google}</div>${list}</div>`;
 }
 
-// after a yes: the hotels holding rooms for guests, each opening its own booking page
+// after a yes: a pointer to the hotels in "While you're in Calgary"
 function stayButtons() {
-  if (!HOTELS.length) return '';
-  return `<div class="cal stay"><p class="cal-h">Need a place to stay?</p><p class="stay-t">We’ve set aside rooms at a special rate for our guests at two hotels.</p><div class="cal-row">` +
-    HOTELS.map(h => `<a class="cal-b" href="${h.url}" target="_blank" rel="noopener">${h.name} <span aria-hidden="true">↗</span></a>`).join('') + '</div></div>';
+  return `<div class="cal stay"><p class="cal-h">Need a place to stay?</p><div class="cal-row"><a class="cal-b" href="#stay" data-go="stay">See the hotels</a></div></div>`;
 }

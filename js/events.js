@@ -5,7 +5,7 @@
 const mapLink = place => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place + ', ' + PLACES[place].address);
 const when = e => (e.schedule && !e.noFrom ? 'from ' : '') + e.time;
 const dateLine = e => `${e.weekday}, July ${e.day} · <span>${when(e)}</span>`;
-const swatches = e => '<span class="sw" aria-hidden="true">' + e.sw.map(c => `<i style="background:${c}"></i>`).join('') + '</span>';
+const swatches = e => !e.sw ? '' : '<span class="sw" aria-hidden="true">' + e.sw.map(c => `<i style="background:${c}"></i>`).join('') + '</span>';
 const schedule = (e, cls) => !e.schedule ? '' :
   `<ol class="sch${cls ? ' ' + cls : ''}">` + e.schedule.map(([t, what]) => `<li><time>${t}</time><span>${what}</span></li>`).join('') + '</ol>';
 // wide paintings are shown whole (fit); the rest fill their card (cv). 'mul' blends the painted paper into the card.

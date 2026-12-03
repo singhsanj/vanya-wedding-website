@@ -49,8 +49,18 @@ document.addEventListener('click', e => {
   document.getElementById(a.dataset.go).scrollIntoView();
 });
 
+// the mark above the names: Shri Ganesh on Vanya's side only
+function heroMark() {
+  const m = document.getElementById('mark');
+  if (LIST === 'v') m.innerHTML = '<i class="ganesh" role="img" aria-label="Shri Ganesh"></i>';
+  else return;
+  m.hidden = false;
+}
+
 settingsMenu();
+heroMark();
 startGarden();
 startEvents();
 startRsvp();
+startStay();
 startPhotos();

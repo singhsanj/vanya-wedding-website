@@ -31,6 +31,14 @@ h1, h2, h3 { text-wrap: balance; }
   .nav nav { gap: 10px; }
   .nav nav a.cta { padding: 14px 16px; }
 }
+/* the narrowest phones: four links and the gear still fit on one line */
+@media (max-width: 360px) {
+  .nav { padding: 0 10px; gap: 6px; }
+  .logo { width: 38px; }
+  .nav nav { gap: 9px; }
+  .nav nav a { font-size: .8rem; }
+  .nav nav a.cta { padding: 13px 11px; letter-spacing: .12em; }
+}
 
 /* ---------- buttons: the hero's RSVP and Events, the header's RSVP and "Send our reply" ---------- */
 .btn { text-decoration: none; cursor: pointer; display: inline-block; }

@@ -1,0 +1,14 @@
+/* Lettering for the celebrations (#events): EB Garamond for everything, names included,
+   with small-caps dates and labels and level figures (10:30, not old-style). */
+#events { font-variant-numeric: lining-nums; }
+#events :is(h2, h3, .dt, .s, .at, .at span, .at b, .wr, .o2-more, .sch li, .m, .k, h4, .note, .nx button, .nx a, .tap) { font-family: "EB Garamond", serif; }
+#events :is(h2, h3) { font-weight: 500; letter-spacing: -.005em; }
+#events .o2-tx h3 { font-size: clamp(1.55rem, 2vw, 2rem); }
+#events .o2-xt h2 { font-size: clamp(2.3rem, 3.8vw, 3.4rem); }
+#events :is(.dt, h4) { font-weight: 500; font-size: 1.08rem; text-transform: none; font-variant: all-small-caps; letter-spacing: .09em; }
+#events .o2-tx :is(.s, .at, .wr, .sch li) { font-size: 1rem; }
+#events .o2-tx :is(.at span, .sch.pt li) { font-size: .95rem; }
+#events .o2-xt :is(.m, .k) { font-size: 1.12rem; line-height: 1.55; }
+#events .o2-xt :is(.wr, .at) { font-size: 1.05rem; }
+#events .o2-xt .s { font-style: italic; font-size: 1.2rem; }
+#events :is(.o2-more, .nx button, .nx a) { font-size: 1rem; }

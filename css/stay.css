@@ -1,0 +1,70 @@
+/* While you're in Calgary: one screen. Jasmine hanging from the top over a soft wash, the four places as
+   large watercolours floating on the page, then the hotels in a band between gold rules. */
+#stay {
+  min-height: calc(100svh - 56px); display: grid; align-content: center; padding: clamp(64px, 10vh, 104px) clamp(16px, 3vw, 48px) clamp(20px, 4vh, 44px);
+  background:
+    radial-gradient(60% 50% at 8% 92%, #DCE8D2 0, transparent 70%),
+    radial-gradient(50% 45% at 96% 80%, #F4E6CC 0, transparent 70%),
+    radial-gradient(70% 40% at 50% 0, #FFFFFF 0, transparent 80%),
+    linear-gradient(#F7F5EE, #EEF2EA);
+}
+#stay :is(h2, h3, h4, p, ul) { margin: 0; }
+.st-vine { position: absolute; left: 0; right: 0; top: 0; height: clamp(70px, 10vh, 120px); background: var(--a-vine-sg) 50% 0 / auto 100% repeat-x; pointer-events: none; transform-origin: 50% 0; animation: fg-swag 8s ease-in-out infinite alternate; }
+.st-in { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; display: grid; gap: clamp(16px, 3vh, 32px); }
+.st-hd { text-align: center; display: grid; justify-items: center; }
+.st-hd .rs3-orn { margin-bottom: 8px; }
+.st-hd h2 { font: 500 clamp(2.3rem, 4vw, 3.4rem)/1 "Cormorant Garamond", serif; color: var(--ink); text-wrap: balance; }
+
+/* the four places */
+.st-sights { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px); }
+.st-sights li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0; }
+.st-pic { width: min(100%, 30vh); aspect-ratio: 1; margin-bottom: 4px; }
+.st-pic img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent); mask-image: radial-gradient(closest-side, #000 80%, transparent); }   /* fade the square paper edge into the page */
+.st-sights h4 { font: 500 1.75rem/1.05 "Cormorant Garamond", serif; color: var(--ink); }
+.st-drive { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 500 .72rem/1 "Jost", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8E6A2A; }
+.st-drive svg { width: 15px; height: 15px; flex: none; }
+.st-tx { font: italic 500 1.1rem/1.3 "Cormorant Garamond", serif; color: var(--soft); }
+.st-pin { display: inline-flex; align-items: center; gap: 6px; font: 500 .88rem/1 "Jost", sans-serif; color: var(--accent); text-decoration: underline; text-decoration-color: #C8AC6C; text-underline-offset: 4px; padding: 8px 0; }
+.st-pin svg { width: 16px; height: 16px; color: #B5523B; flex: none; }
+
+/* the hotels: a band between gold rules */
+.st-stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: clamp(20px, 3vw, 48px); padding: clamp(18px, 3vh, 30px) clamp(8px, 2vw, 32px); border-top: 1px solid #D9C79E; border-bottom: 1px solid #D9C79E; background: linear-gradient(90deg, #FFFDF700, #FFFDF7cc 20%, #FFFDF7cc 80%, #FFFDF700); }
+.st-hi { display: grid; gap: 6px; }
+.st-hi h3 { font: 500 clamp(2rem, 2.8vw, 2.5rem)/1 "Cormorant Garamond", serif; color: var(--ink); }
+#sthotels { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); }
+#sthotels li { display: grid; gap: 4px; justify-items: start; padding-left: clamp(16px, 2.4vw, 32px); border-left: 1px solid #E3D6B8; }
+#sthotels b { font: 500 1.6rem/1.1 "Cormorant Garamond", serif; color: var(--ink); }
+#sthotels small { font: 400 .9rem/1.3 "Jost", sans-serif; color: var(--soft); margin-bottom: 10px; }
+.st-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.st-b { white-space: nowrap; font: 500 .78rem/1 "Jost", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #FBF6EA; text-decoration: none; border-radius: 3px; padding: 15px 20px; background: #2C5A3C; box-shadow: inset 0 0 0 3px #2C5A3C, inset 0 0 0 4px #CDAE68; }
+.st-b:hover { filter: brightness(1.08); }
+
+@media (max-width: 1000px) {
+  .st-sights { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .st-pic { width: min(100%, 200px); }
+  .st-stay { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .st-hi { justify-items: center; }
+}
+/* phones: the places in a 2×2, the hotels stacked, everything centred */
+@media (max-width: 620px) {
+  #stay { min-height: 0; padding: 78px 16px 40px; }
+  .st-vine { height: 64px; }
+  .st-in { gap: 26px; }
+  .st-sights { gap: 24px 14px; }
+  .st-sights h4 { font-size: 1.3rem; }
+  .st-drive { font-size: .66rem; letter-spacing: .1em; }
+  .st-drive span { display: none; }
+  .st-tx { font-size: 1rem; }
+  .st-stay { padding: 22px 0; gap: 18px; }
+  #sthotels { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #sthotels li { justify-items: center; padding: 16px 0; border-left: 0; border-top: 1px solid #E3D6B8; }
+  #sthotels b { font-size: 1.45rem; }
+  .st-acts { justify-content: center; }
+}
+/* shorter laptop screens: smaller paintings so it still fits on one screen */
+@media (min-width: 1001px) and (max-height: 820px) {
+  .st-pic { width: min(100%, 26vh); }
+  .st-hd .rs3-orn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .st-vine { animation: none; } }
