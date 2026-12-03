@@ -1,5 +1,5 @@
 // Starts the page, and adds the small settings menu beside the monogram, where the couple try out
-// the things they're still deciding (the backdrop, the haze behind the names). Choices are kept in this browser.
+// the things they're still deciding (the backdrop, the haze behind the names, the phone cards' painting). Choices are kept in this browser.
 
 // the three backdrops the couple are choosing between (css/garden.css)
 const BACKDROPS = { northhead: 'North Head', lake: 'The lake', sunset: 'The sunset lake' };
@@ -14,6 +14,7 @@ function settingsMenu() {
   const body = document.body;
   body.dataset.bg = remember('vj-bg', 'northhead', v => BACKDROPS[v]);
   body.dataset.veil = remember('vj-veil', 'off', v => v === 'on' || v === 'off');
+  body.dataset.cardpic = remember('vj-cardpic', 'banner', v => v === 'square' || v === 'banner');
 
   const wrap = document.createElement('div');
   wrap.className = 'set';
@@ -25,14 +26,20 @@ function settingsMenu() {
       <div class="set-bg" role="group" aria-label="Backdrop">${Object.entries(BACKDROPS).map(([k, label]) =>
         `<button type="button" data-bg="${k}"><i></i>${label}</button>`).join('')}</div>
       <label class="set-t"><input type="checkbox" data-veil> Haze behind the names</label>
+      <label class="set-t"><input type="checkbox" data-cardpic> Phone: painting as a banner on an opened celebration</label>
     </div>`;
-  const btn = wrap.querySelector('.set-b'), panel = wrap.querySelector('.set-p'), haze = wrap.querySelector('[data-veil]');
+  const btn = wrap.querySelector('.set-b'), panel = wrap.querySelector('.set-p'), haze = wrap.querySelector('[data-veil]'), banner = wrap.querySelector('[data-cardpic]');
 
   const showBg = () => wrap.querySelectorAll('[data-bg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bg === body.dataset.bg));
   showBg();
   haze.checked = body.dataset.veil === 'on';
   wrap.querySelectorAll('[data-bg]').forEach(b => b.addEventListener('click', () => { body.dataset.bg = b.dataset.bg; keep('vj-bg', b.dataset.bg); showBg(); }));
   haze.addEventListener('change', () => { body.dataset.veil = haze.checked ? 'on' : 'off'; keep('vj-veil', body.dataset.veil); });
+  banner.checked = body.dataset.cardpic === 'banner';
+  banner.addEventListener('change', () => {
+    body.dataset.cardpic = banner.checked ? 'banner' : 'square'; keep('vj-cardpic', body.dataset.cardpic);
+    dispatchEvent(new Event('resize'));   // the opened cards line themselves up again
+  });
 
   const open = yes => { panel.hidden = !yes; btn.setAttribute('aria-expanded', yes); };
   btn.addEventListener('click', () => open(panel.hidden));

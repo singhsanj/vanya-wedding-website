@@ -54,16 +54,16 @@ function flyReply(card, who) {
   shape('card', 'card', 0); place(cx, cy, 0, 1); ink.style.opacity = 0;
   card.classList.add('rs3-gone');
 
-  return wait(260)
-    .then(() => { card.classList.add('rs3-fold'); return tween(620, t => { shape('card', 'sheet', ease(t)); ink.style.opacity = Math.max(0, t * 2 - 1); }); })
-    .then(() => tween(650, t => { shape('sheet', 'env', ease(t)); ink.style.opacity = 1 - ease(t) * .85; }))
-    .then(() => { sky.classList.add('sealed'); return wait(450); })
-    .then(() => tween(650, t => { shape('env', 'plane', ease(t)); place(cx, cy, -8 * ease(t), 1); ink.style.opacity = .15 * (1 - t); }))
-    .then(() => wait(180))
+  return wait(155)
+    .then(() => { card.classList.add('rs3-fold'); return tween(370, t => { shape('card', 'sheet', ease(t)); ink.style.opacity = Math.max(0, t * 2 - 1); }); })
+    .then(() => tween(390, t => { shape('sheet', 'env', ease(t)); ink.style.opacity = 1 - ease(t) * .85; }))
+    .then(() => { sky.classList.add('sealed'); return wait(270); })
+    .then(() => tween(390, t => { shape('env', 'plane', ease(t)); place(cx, cy, -8 * ease(t), 1); ink.style.opacity = .15 * (1 - t); }))
+    .then(() => wait(110))
     .then(() => {
       // the flight: a cubic curve that dips forward first, then climbs away to the top right, leaving a dashed trail
       const P = [[cx, cy], [cx + W * .35, cy + W * .4], [Math.max(cx + W * 1.2, innerWidth * .8), cy + W * .25], [innerWidth + W, cy - innerHeight * .75]], pts = [];
-      return tween(1900, t0 => {
+      return tween(1235, t0 => {
         const t = t0 * t0 * (1.6 - .6 * t0), u = 1 - t;
         const at = k => u*u*u*P[0][k] + 3*u*u*t*P[1][k] + 3*u*t*t*P[2][k] + t*t*t*P[3][k];
         const slope = k => 3*u*u*(P[1][k]-P[0][k]) + 6*u*t*(P[2][k]-P[1][k]) + 3*t*t*(P[3][k]-P[2][k]);
@@ -76,14 +76,14 @@ function flyReply(card, who) {
 }
 
 // the card comes back as a thank-you note: { title, text, extra } (extra: the add-to-calendar buttons), with a way to change the reply
-function landed(card, note) {
+function landed(card, note, quiet) {   // quiet: shown on arrival for a reply sent earlier, so no scrolling to it
   const d = document.createElement('div');
   d.className = 'rs3-done'; d.setAttribute('role', 'status');
   d.innerHTML = `<p class="rs3-orn" aria-hidden="true"></p><h2>${note.title}</h2><p>${note.text}</p>${note.extra || ''}<button type="button" class="rs3-again">Change your reply</button>`;
   card.classList.remove('rs3-fold'); card.classList.add('rs3-landed'); card.appendChild(d);
   requestAnimationFrame(() => d.classList.add('on'));
   const rr = card.getBoundingClientRect();
-  if (rr.top < 60 || rr.bottom > innerHeight) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (!quiet && (rr.top < 60 || rr.bottom > innerHeight)) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
   d.querySelector('.rs3-again').addEventListener('click', () => { d.remove(); flyBack(card); });
 }
 

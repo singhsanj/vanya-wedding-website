@@ -55,5 +55,5 @@ function calendarButtons(names) {
 
 // after a yes: a pointer to the hotels in "While you're in Calgary"
 function stayButtons() {
-  return `<div class="cal stay"><p class="cal-h">Need a place to stay?</p><div class="cal-row"><a class="cal-b" href="#stay" data-go="stay">See the hotels</a></div></div>`;
+  return `<div class="cal stay"><p class="cal-h">Need a place to stay?</p><div class="cal-row"><a class="cal-b" href="#hotels" data-go="hotels">See the hotels</a></div></div>`;
 }

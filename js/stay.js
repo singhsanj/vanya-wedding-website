@@ -1,4 +1,4 @@
-// While you're in Calgary: four places worth the drive, each a watercolour, then the hotels holding rooms for guests.
+// While you're in Calgary: the hotels holding rooms for guests, then four places worth the drive, each a watercolour.
 // short: the line under each name. drive: from the hotels (northeast Calgary, by the airport). map: what Google Maps searches for.
 // img: the watercolour (art/<img>.webp, with a smaller copy in art/m/).
 const SIGHTS = [

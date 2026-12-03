@@ -18,6 +18,7 @@
   --a-recep-n: url("../art/recep-n.webp");
   --a-vine-cg: url("../art/vine-cg.webp");
   --a-vine-sg: url("../art/vine-sg.webp");
+  --a-vine-sg2: url("../art/vine-sg2.webp");   /* the vine and its mirror image side by side, so a repeating strip has no seams */
 }
 @media (max-width: 820px) {
   :root {
@@ -39,5 +40,6 @@
     --a-recep-n: url("../art/m/recep-n.webp");
     --a-vine-cg: url("../art/m/vine-cg.webp");
     --a-vine-sg: url("../art/m/vine-sg.webp");
+    --a-vine-sg2: url("../art/m/vine-sg2.webp");
   }
 }

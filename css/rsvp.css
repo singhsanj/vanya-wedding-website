@@ -15,9 +15,11 @@
 .rs3-by { font: 500 .78rem/1.4 "Jost", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #9A7A36; margin: 10px 0 0; }
 @media (max-width: 820px) {
   .rs3 { grid-template-columns: 1fr; min-height: 0; }
-  .rs3-ph { height: 56svh; }
-  .rs3-card { padding: 22px 14px 40px; }
-  .rs3-in { padding: 30px 20px; }
+  /* phones: the photo is a short band at the top and the card rises over its lower edge */
+  .rs3-ph { height: 34svh; }
+  .rs3-ph img { object-position: 50% 62%; }
+  .rs3-card { position: relative; padding: 0 14px 40px; margin-top: -64px; background: none; }
+  .rs3-in { padding: 28px 20px; box-shadow: 0 -10px 30px -18px #26402F66; }
 }
 
 /* ---------- the form ---------- */
@@ -83,7 +85,7 @@ input[type=text], textarea { width: 100%; }
 .rs3-trail { fill: none; stroke: #B8975A; stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; opacity: .75; }
 .rs3-ink text { font: italic 500 19px "Cormorant Garamond", serif; fill: #26402F; }
 .rs3-ink path { stroke: #C8AC6C; stroke-width: 1.4; stroke-linecap: round; }
-.rs3-seal { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.3); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.rs3-seal { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.3); transition: opacity .18s, transform .24s cubic-bezier(.3, 1.6, .5, 1); }
 .rs3-sky.sealed .rs3-seal { opacity: 1; transform: none; }
 .rs3-seal circle { fill: #8E2A2A; stroke: #6E1E1E; }
 .rs3-seal text { font: 600 8px "Cormorant Garamond", serif; fill: #F3D9A6; font-style: normal; }

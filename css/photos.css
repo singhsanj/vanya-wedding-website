@@ -1,6 +1,6 @@
 /* Share your photos: jasmine along the top, a short invitation, then the uploader. */
 #photos { background: var(--bg2); padding: 0 16px clamp(56px, 9vh, 96px); text-align: center; }
-.ph-vine { height: clamp(70px, 9vw, 130px); margin: 0 -16px clamp(10px, 2vh, 24px); background: var(--a-vine-sg) 50% 0 / auto 100% repeat-x; }
+.ph-vine { height: clamp(70px, 9vw, 130px); margin: 0 -16px clamp(10px, 2vh, 24px); background: var(--a-vine-sg2) 50% 0 / auto 100% repeat-x; }
 .ph-in { max-width: 600px; margin: 0 auto; display: grid; justify-items: center; gap: 14px; }
 .ph-in .rs3-orn { margin-bottom: 2px; }
 #photos h2 { font: 500 clamp(2.4rem, 4.4vw, 3.6rem)/1 "Cormorant Garamond", serif; color: var(--ink); }

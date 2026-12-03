@@ -61,7 +61,7 @@ const EVENTS = [
     about: 'The day starts with the baraat, the groom’s procession, and the milni, where the two families meet and garland each other, over tea. Then the Anand Karaj, the Sikh ceremony of four rounds around the Guru Granth Sahib, and the seven Phere, the Hindu ceremony around the sacred fire.',
     meaning: 'Anand Karaj means “blissful union”. Four hymns (the laavan) are sung, and at each one the couple walk around the Guru Granth Sahib. During the Phere, they circle the sacred fire and make their seven vows to each other, with the fire as witness.',
     schedule: [['8:00 am', 'Baraat departs'], ['9:00 am', 'Milni and tea'], ['10:30 am', 'Anand Karaj'], ['12:30 pm', 'Phere']],
-    wear: 'Indian formal wear in earthy pastels; please avoid red or white. Please cover your head for the Anand Karaj; scarves will be provided.', wearShort: 'Indian formal wear, please avoid red or white', sw: ['#C8D9B4', '#D6C5A0', '#F4E3A1'],   // pale green, light khaki, butter yellow
+    wear: 'Indian formal wear in earthy pastels; please avoid red or white.', wearShort: 'Indian formal wear, please avoid red or white', sw: ['#C8D9B4', '#D6C5A0', '#F4E3A1'],   // pale green, light khaki, butter yellow
     art: 'p-arch-mango', fit: true, cap: 'A painted arch and pavilion with a bird of paradise', wash: '#F6EAD8', ink: '#8E1F3F',
   },
   {
@@ -71,7 +71,7 @@ const EVENTS = [
     about: 'Vanya and Jasneal’s grand entrance as a married couple, then dinner, speeches and dancing late into the night.',
     meaning: 'The reception is the couple’s first party as husband and wife.',
     wear: 'Evening formal', wearShort: 'Evening formal',
-    art: 'recep-n', crop: '50% 30%', cap: 'Two parakeets on a glowing brass lantern under a crescent moon, with jasmine and roses', wash: '#EFE7DA', ink: '#4A2545',
+    art: 'recep-n', crop: '50% 30%', cap: 'Two parakeets on a glowing brass lantern under a crescent moon, with jasmine and roses', wash: '#1B303D', ink: '#4A2545',
   },
 ];
 
