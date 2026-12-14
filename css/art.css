@@ -1,9 +1,7 @@
 /* The paintings, as variables. Phones get the smaller copies in art/m/. */
 :root {
-  --a-bg-northhead: url("../art/bg-northhead.webp");
   --a-bg-lake: url("../art/bg-lake.webp");
   --a-bg-lake-m: url("../art/bg-lake-m.webp");
-  --a-bg-sunset: url("../art/bg-sunset.webp");
   --a-fl3g: url("../art/fl3g.webp");
   --a-lantern1: url("../art/lantern1.webp");
   --a-logo: url("../art/logo.webp");
@@ -22,10 +20,8 @@
 }
 @media (max-width: 820px) {
   :root {
-    --a-bg-northhead: url("../art/m/bg-northhead.webp");
     --a-bg-lake: url("../art/m/bg-lake.webp");
     --a-bg-lake-m: url("../art/m/bg-lake-m.webp");
-    --a-bg-sunset: url("../art/m/bg-sunset.webp");
     --a-fl3g: url("../art/m/fl3g.webp");
     --a-lantern1: url("../art/m/lantern1.webp");
     --a-logo: url("../art/m/logo.webp");

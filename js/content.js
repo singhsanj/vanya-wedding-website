@@ -13,9 +13,8 @@ const HOTELS = [
 ];
 const PHOTOS_URL = 'https://drive.google.com/drive/folders/1lzv2aita0vLEqfwGmLuj5_H0zek2ifAR';
 
-// priv: the address is shared with guests privately, so there's no map link
 const PLACES = {
-  'Dhaliwal House': { address: 'Rocky View County, AB', priv: true },
+  'Dhaliwal House': { address: '254153 Range Rd 285, Rocky View County, AB T3N 1C3' },
   'Venice Banquet Hall': { address: '4310 104 Ave NE #2202, Calgary' },
   'Empire Estate': { address: '284065 Township Rd 245A, Rocky View County, AB' },
   'Empire Banquet Hall': { address: '4826 11 St NE, Calgary, AB' },
@@ -61,7 +60,7 @@ const EVENTS = [
     about: 'The day starts with the baraat, the groom’s procession, and the milni, where the two families meet and garland each other, over tea. Then the Anand Karaj, the Sikh ceremony of four rounds around the Guru Granth Sahib, and the seven Phere, the Hindu ceremony around the sacred fire.',
     meaning: 'Anand Karaj means “blissful union”. Four hymns (the laavan) are sung, and at each one the couple walk around the Guru Granth Sahib. During the Phere, they circle the sacred fire and make their seven vows to each other, with the fire as witness.',
     schedule: [['8:00 am', 'Baraat departs'], ['9:00 am', 'Milni and tea'], ['10:30 am', 'Anand Karaj'], ['12:30 pm', 'Phere']],
-    wear: 'Indian formal wear in earthy pastels; please avoid red or white.', wearShort: 'Indian formal wear, please avoid red or white', sw: ['#C8D9B4', '#D6C5A0', '#F4E3A1'],   // pale green, light khaki, butter yellow
+    wear: 'Indian formal wear in earthy pastels; please avoid red or white.', wearShort: 'Indian formal wear, please avoid red or white',
     art: 'p-arch-mango', fit: true, cap: 'A painted arch and pavilion with a bird of paradise', wash: '#F6EAD8', ink: '#8E1F3F',
   },
   {

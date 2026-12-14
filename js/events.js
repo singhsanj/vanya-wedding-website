@@ -45,7 +45,7 @@ function detail(i) {
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>' +
     `<div class="o2-xa" role="img" aria-label="${e.cap}">${picture(e)}</div>` +
     '<div class="o2-xt">' +
-    `<div class="o2-h"><p class="dt">${dateLine(e)}</p><h2 tabindex="-1">${e.name}${e.hindi ? ` <span lang="hi">${e.hindi}</span>` : ''}</h2><p class="s">${e.short}</p></div>` +
+    `<div class="o2-h"><p class="dt">${dateLine(e)}</p><h2 tabindex="-1">${e.name}${e.hindi && LIST !== 'j' ? ` <span lang="hi">${e.hindi}</span>` : ''}</h2><p class="s">${e.short}</p></div>` +
     `<div class="o2-b"><p class="m">${e.about}</p>${times(e)}` +
     `<details class="km" open><summary><h4>What it means</h4></summary><p class="k">${e.meaning}</p></details></div>` +
     `<div class="cols"><div><h4>What to wear</h4><p class="wr">${swatches(e)}<span>${e.wear}</span></p></div>` +

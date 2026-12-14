@@ -80,7 +80,7 @@ function thanks(first, events) {
 }
 
 // the reply sent from this browser, kept per guest list so the thank-you note shows on the next visit
-const REPLY_KEY = 'vj-reply-' + LIST;
+const REPLY_KEY = 'vj-rsvp-' + LIST;
 function saveReply(r) { try { localStorage.setItem(REPLY_KEY, JSON.stringify(r)); } catch (e) {} }
 function savedReply() {
   try {
