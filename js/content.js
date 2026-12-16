@@ -59,7 +59,7 @@ const EVENTS = [
     short: 'The Anand Karaj and the Phere',
     about: 'The day starts with the baraat, the groom’s procession, and the milni, where the two families meet and garland each other, over tea. Then the Anand Karaj, the Sikh ceremony of four rounds around the Guru Granth Sahib, and the seven Phere, the Hindu ceremony around the sacred fire.',
     meaning: 'Anand Karaj means “blissful union”. Four hymns (the laavan) are sung, and at each one the couple walk around the Guru Granth Sahib. During the Phere, they circle the sacred fire and make their seven vows to each other, with the fire as witness.',
-    schedule: [['8:00 am', 'Baraat departs'], ['9:00 am', 'Milni and tea'], ['10:30 am', 'Anand Karaj'], ['12:30 pm', 'Phere']],
+    schedule: [['8:00 am', 'Baraat departs'], ['9:00 am', 'Milni and tea'], ['10:30 am', 'Anand Karaj'], ['12:30 pm', 'Phere'], ['1:30 pm', 'Lunch']],
     wear: 'Indian formal wear in earthy pastels; please avoid red or white.', wearShort: 'Indian formal wear, please avoid red or white',
     art: 'p-arch-mango', fit: true, cap: 'A painted arch and pavilion with a bird of paradise', wash: '#F6EAD8', ink: '#8E1F3F',
   },
@@ -69,7 +69,7 @@ const EVENTS = [
     short: 'The reception',
     about: 'Vanya and Jasneal’s grand entrance as a married couple, then dinner, speeches and dancing late into the night.',
     meaning: 'The reception is the couple’s first party as husband and wife.',
-    wear: 'Evening formal', wearShort: 'Evening formal',
+    wear: 'Evening formal, Indian or Western wear', wearShort: 'Evening formal, Indian or Western wear',
     art: 'recep-n', crop: '50% 30%', cap: 'Two parakeets on a glowing brass lantern under a crescent moon, with jasmine and roses', wash: '#1B303D', ink: '#4A2545',
   },
 ];
