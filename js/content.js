@@ -1,7 +1,7 @@
 // Everything the site says: the places, the five celebrations and where replies go.
 // Edit the wording here; the page is built from it.
 
-const RSVP_URL = 'https://script.google.com/macros/s/AKfycbw3h-hzdMCt8taNeVjqE6zaC06MLC0zxIhUUK-m_PxWtL0G7vfNq36p2Zjeoc7FRUxi/exec';
+const RSVP_URL = 'https://script.google.com/macros/s/AKfycbxoHiXdM2RrAj-O0RxEpmIPfGcZcoA3k1oAZsenJKXDUPFDS6CsAcbmUpcyJ9m3qbDZ/exec';
 const REPLY_BY = 'February 1, 2027';
 // the shared Google Drive folder guests add their photos to (set its sharing to "Anyone with the link: Editor")
 // guests can upload photos from when the first celebration starts (vandj.fyi/?photos=open opens it early, for testing)

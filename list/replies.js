@@ -8,7 +8,7 @@ var STICK = ['p-humming', 'p-peacock', 'p-pom', 'p-sprig', 'p-haldi'], TAPE = ['
 var state = { q: '', ev: '', reg: false, old: false }, DATA = null;
 /* the sheet's script (the same one the site's reply form posts to). It only hands over the replies, or deletes
    a row, when it's sent the right password; the password is kept in the script's own settings, not in this code. */
-var SCRIPT = 'https://script.google.com/macros/s/AKfycbw3h-hzdMCt8taNeVjqE6zaC06MLC0zxIhUUK-m_PxWtL0G7vfNq36p2Zjeoc7FRUxi/exec';
+var SCRIPT = 'https://script.google.com/macros/s/AKfycbxoHiXdM2RrAj-O0RxEpmIPfGcZcoA3k1oAZsenJKXDUPFDS6CsAcbmUpcyJ9m3qbDZ/exec';
 var BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 /* The password is remembered on this device for a year (a cookie, with a backup copy), so repeat visits open straight away. */
