@@ -90,8 +90,14 @@ if (LIST !== 'w') {
   const rest = location.search.replace(/[?&]list=[vj]\b/, '').replace(/^&/, '?');   // anything else in the address stays (like ?photos=open)
   history.replaceState(null, '', './' + LIST + (local ? '.html' : '') + rest + location.hash);
 }
+// Jasneal's list: the ladies in blush and pastel pink, head coverings for the men
+const JAS_WEDDING = {
+  wear: 'Indian or Western formal. Ladies, please wear blush or pastel pink; we’ll provide matching head coverings for the men. Please avoid red or white.',
+  wearShort: 'Formal; ladies in blush or pastel pink',
+  sw: ['#F4D6D6', '#EFC3CA', '#F7E1E4'],   // blush, pastel pink, pale rose
+};
 // Vanya's list: the baraat leaves from Jasneal's side, so her guests' wedding day starts at the milni
 const noBaraat = e => ({ ...e, time: '9 am', schedule: e.schedule.filter(([, what]) => !/^Baraat/.test(what)) });
 const MY_EVENTS = EVENTS
   .filter(e => e.for.includes(LIST))
-  .map(e => (LIST !== 'v' ? e : e.day === 7 ? { ...e, ...VANYA_SANGEET } : e.day === 9 ? noBaraat(e) : e));
+  .map(e => (LIST === 'j' ? (e.day === 9 ? { ...e, ...JAS_WEDDING } : e) : LIST !== 'v' ? e : e.day === 7 ? { ...e, ...VANYA_SANGEET } : e.day === 9 ? noBaraat(e) : e));

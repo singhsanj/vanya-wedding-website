@@ -32,6 +32,7 @@ function startRsvp() {
   const past = savedReply();
   if (past) {
     f.n.value = past.names[0] || '';
+    f.em.value = past.email || '';
     setCount(past.names.length, false);
     f.querySelectorAll('[name=pn]').forEach((i, k) => { i.value = past.names[k + 1] || ''; });
     f.querySelectorAll('[name=ev]').forEach(c => { c.checked = past.events.includes(c.value); });
@@ -52,7 +53,7 @@ function startRsvp() {
     const sent = PREVIEW ? Promise.resolve('preview') : fetch(RSVP_URL, {
       method: 'POST', mode: 'no-cors',
       body: new URLSearchParams({
-        name: who, party: JSON.stringify(names), message: f.msg.value.trim(),
+        name: who, email: f.em.value.trim(), party: JSON.stringify(names), message: f.msg.value.trim(),
         guests: events.length ? f.g.value : '0', events: events.length ? events.join(', ') : 'Sending regrets',
         list: LIST_NAME, website: f.website.value,   // website: a hidden field only bots fill in
       }),
@@ -66,7 +67,7 @@ function startRsvp() {
         return;
       }
       landed(card, note);
-      saveReply({ names, events, msg: f.msg.value });
+      saveReply({ names, email: f.em.value.trim(), events, msg: f.msg.value });
     });
   });
 }

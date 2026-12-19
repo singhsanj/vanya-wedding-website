@@ -14,15 +14,15 @@
 <link rel="stylesheet" href="css/art.css?v=11">
 <link rel="stylesheet" href="css/base.css?v=11">
 <link rel="stylesheet" href="css/garden.css?v=11">
-<link rel="stylesheet" href="css/events.css?v=11">
+<link rel="stylesheet" href="css/events.css?v=12">
 <link rel="stylesheet" href="css/type.css?v=11">
 <link rel="stylesheet" href="css/stay.css?v=11">
 <link rel="stylesheet" href="css/rsvp.css?v=11">
 <link rel="stylesheet" href="css/photos.css?v=11">
-<script src="js/content.js?v=12" defer></script>
+<script src="js/content.js?v=13" defer></script>
 <script src="js/garden.js?v=11" defer></script>
-<script src="js/events.js?v=11" defer></script>
-<script src="js/rsvp.js?v=11" defer></script>
+<script src="js/events.js?v=12" defer></script>
+<script src="js/rsvp.js?v=12" defer></script>
 <script src="js/paper-plane.js?v=11" defer></script>
 <script src="js/calendar.js?v=11" defer></script>
 <script src="js/stay.js?v=11" defer></script>
@@ -78,6 +78,7 @@
         <p class="rs3-by">Kindly reply by <span id="replyby"></span></p>
         <form id="rf" class="rs3-f">
           <label class="rs3-name"><span>Your name</span><input type="text" name="n" autocomplete="name" placeholder="As it appears on your invitation" required></label>
+          <label class="rs3-name"><span>Your email</span><input type="email" name="em" autocomplete="email" inputmode="email" placeholder="For any updates about the day" required></label>
           <div class="rs3-count">
             <span id="rs3c">How many of you are coming?</span>
             <div class="rs3-step" role="group" aria-labelledby="rs3c"><button type="button" data-d="-1" aria-label="One fewer">−</button><output name="go" aria-live="polite">1</output><input type="hidden" name="g" value="1"><button type="button" data-d="1" aria-label="One more">+</button></div>

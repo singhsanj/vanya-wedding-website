@@ -48,7 +48,7 @@ function detail(i) {
     `<div class="o2-h"><p class="dt">${dateLine(e)}</p><h2 tabindex="-1">${e.name}${e.hindi && LIST !== 'j' ? ` <span lang="hi">${e.hindi}</span>` : ''}</h2><p class="s">${e.short}</p></div>` +
     `<div class="o2-b"><p class="m">${e.about}</p>${times(e)}` +
     `<details class="km" open><summary><h4>What it means</h4></summary><p class="k">${e.meaning}</p></details></div>` +
-    `<div class="cols"><div><h4>What to wear</h4><p class="wr">${swatches(e)}<span>${e.wear}</span></p></div>` +
+    `<div class="cols"><div><h4 class="wh">What to wear ${swatches(e)}</h4><p class="wr"><span>${e.wear}</span></p></div>` +
     `<div><h4>Where</h4><p class="at">${whereLine(e)}</p>${p.note ? `<p class="note">${p.note}</p>` : ''}</div></div>` +
     calLinks(e) +
     '<div class="nx">' +

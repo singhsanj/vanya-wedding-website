@@ -36,7 +36,7 @@ function sample() {
     var ln = L[Math.floor(r() * L.length)], n = 1 + Math.floor(r() * r() * 5), no = r() < .1, at = new Date(t0 + Math.pow(r(), .7) * 33 * 864e5).toISOString();
     var evs = no ? 'Sending regrets' : EVS.filter(function (e, i) { return i === 3 || r() < .75; }).join(', '), list = LISTS[Math.floor(r() * LISTS.length)], note = r() < .45 ? N[Math.floor(r() * N.length)] : '';
     var who = F[Math.floor(r() * F.length)] + ' ' + ln;
-    for (var g = 0; g < (no ? 1 : n); g++) rows.push({ at: at, party: p, of: who, guest: g ? F[Math.floor(r() * F.length)] + ' ' + ln : who, coming: evs, list: list, note: g ? '' : note, status: 'current' });
+    for (var g = 0; g < (no ? 1 : n); g++) rows.push({ at: at, party: p, of: who, guest: g ? F[Math.floor(r() * F.length)] + ' ' + ln : who, coming: evs, list: list, note: g ? '' : note, email: g ? '' : who.toLowerCase().replace(' ', '.') + '@example.com', status: 'current' });
   }
   return { rows: rows, sample: true };
 }
@@ -120,7 +120,7 @@ function renderParties() {
   var shown = P.filter(function (p) {
     if (state.reg && p[0].coming !== 'Sending regrets') return false;
     if (state.ev && p[0].coming.indexOf(state.ev) < 0) return false;
-    return !q || p.some(function (r) { return r.guest.toLowerCase().indexOf(q) >= 0 || r.of.toLowerCase().indexOf(q) >= 0; });
+    return !q || p.some(function (r) { return r.guest.toLowerCase().indexOf(q) >= 0 || r.of.toLowerCase().indexOf(q) >= 0 || (r.email || '').indexOf(q) >= 0; });
   });
   var n = shown.reduce(function (t, p) { return t + p.length; }, 0);
   document.getElementById('gcount').textContent = n + (n === 1 ? ' guest' : ' guests') + ' in ' + shown.length + (shown.length === 1 ? ' party' : ' parties');
@@ -132,7 +132,7 @@ function renderParties() {
       return '<tbody class="pty' + (no ? ' no' : '') + (old ? ' old' : '') + '">' + p.map(function (x, i) {
         return '<tr>' +
           '<td class="who">' + (i ? '' : '<span class="pn">' + 'Party of ' + p.length + (old ? ' · replaced by a newer reply' : '') + (r.note ? ' · left a note' : '') + '</span>') +
-            '<b>' + esc(x.guest) + '</b>' + (i ? '' : '<span class="mob">' + esc(side(r.list)) + ' · ' + fmtDay(new Date(r.at)) + '</span>') + '</td>' +
+            '<b>' + esc(x.guest) + '</b>' + (i || !r.email ? '' : '<a class="em" href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>') + (i ? '' : '<span class="mob">' + esc(side(r.list)) + ' · ' + fmtDay(new Date(r.at)) + '</span>') + '</td>' +
           (i ? '' : '<td class="evs"' + span + '><div class="tags">' + evs + '</div></td><td class="wide"' + span + '>' + esc(side(r.list)) + '</td><td class="wide when"' + span + '>' + fmtDay(new Date(r.at)) + '</td>') +
           '<td class="x"><button type="button" class="del" data-party="' + r.party + '" data-guest="' + esc(x.guest) + '" title="Delete this row" aria-label="Delete ' + esc(x.guest) + '">' + BIN + '</button></td></tr>';
       }).join('') + '</tbody>';
@@ -144,6 +144,13 @@ document.getElementById('evf').addEventListener('click', function (e) { var b = 
 document.getElementById('regf').addEventListener('click', function () { state.reg = !state.reg; this.setAttribute('aria-pressed', String(state.reg)); renderParties(); });
 document.getElementById('oldf').addEventListener('click', function () { state.old = !state.old; this.setAttribute('aria-pressed', String(state.old)); renderParties(); });
 document.getElementById('refresh').addEventListener('click', load);
+/* every email from the current replies, one per party, ready to paste into Bcc */
+document.getElementById('mails').addEventListener('click', function () {
+  var seen = {}, list = DATA.rows.filter(function (r) { return r.status !== 'replaced' && r.email && !seen[r.email] && (seen[r.email] = 1); }).map(function (r) { return r.email; });
+  var b = this, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy emails'; }, 2200); };
+  if (!list.length) return done('No emails yet');
+  navigator.clipboard.writeText(list.join(', ')).then(function () { done(list.length + ' copied'); }, function () { prompt('Copy these emails:', list.join(', ')); });
+});
 function lock(msg) {
   document.body.classList.add('locked');
   document.getElementById('lockerr').textContent = msg;
